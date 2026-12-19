@@ -1981,6 +1981,354 @@
       .status-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
+    /* ============================================================
+       Тест-сьюты, тест-раны, тест-планы
+       ============================================================ */
+    .btn-create { padding: 0 14px; }
+    .btn-create .icon { width: 18px; height: 18px; }
+    .topbar .btn-create {
+      border-color: var(--sand);
+      color: #FFFFFF;
+      background: var(--sand);
+      box-shadow: 0 8px 20px rgba(245, 130, 32, 0.28);
+    }
+    .topbar .btn-create:hover { border-color: var(--sand-strong); background: var(--sand-strong); }
+    .modal--entity { width: min(100%, 780px); }
+    .modal--picker { width: min(100%, 940px); }
+
+    .list-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px;
+      align-items: end;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 12px;
+      box-shadow: none;
+    }
+    .list-toolbar--single { grid-template-columns: minmax(0, 1fr); }
+    .list-toolbar .search-field input { padding-left: 41px; }
+    .entity-list { display: flex; flex-direction: column; gap: 12px; }
+    .entity-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      padding: 17px 18px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(45, 36, 48, 0.09);
+    }
+    .entity-card-main { min-width: 0; }
+    .entity-card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 5px; }
+    .entity-kicker {
+      color: var(--lilac-4);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .entity-card-count {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #FAF7FC;
+      color: var(--muted);
+      font-size: 12.6px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .entity-card-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      overflow-wrap: anywhere;
+    }
+    .entity-card-desc { margin: 0; color: var(--muted); font-size: 14.6px; line-height: 1.5; overflow-wrap: anywhere; }
+    .entity-card-desc.is-empty, .entity-description.is-empty { color: var(--faint); }
+    .entity-card-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px; }
+    .entity-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      color: var(--faint);
+      font-size: 13px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    .entity-meta-item .icon { color: var(--lilac-4); }
+    .entity-card-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .entity-card-actions .btn { flex: 0 0 auto; }
+    .entity-progress { margin-top: 10px; min-width: 0; }
+    .entity-progress .run-progress-row { margin: 10px 0 9px; }
+    .run-count--static { cursor: default; }
+    .run-count--static:hover { border-color: var(--line); color: var(--muted); background: #FAF7FC; }
+    .active-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 9px;
+      border: 1px solid #F5B27B;
+      border-radius: 999px;
+      background: #FFF1E4;
+      color: #9A4A0B;
+      font-size: 12.2px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .detail-topline { margin-bottom: 10px; }
+    .back-link { padding-left: 0; padding-right: 6px; }
+    .entity-hero {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      padding: 19px 20px;
+    }
+    .entity-hero-main { min-width: 0; }
+    .entity-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+    .entity-title { margin: 3px 0 7px; font-size: 27px; line-height: 1.18; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+    .entity-description { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+    .entity-meta-row { display: flex; flex-wrap: wrap; gap: 7px 15px; margin-top: 11px; }
+    .entity-hero-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; flex: 0 0 auto; max-width: 55%; }
+    .entity-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 18px 0 10px; }
+    .entity-section-head h2 { margin: 0 0 3px; font-size: 19px; line-height: 1.25; }
+    .entity-section-head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .entity-case-list { display: flex; flex-direction: column; gap: 8px; }
+    .entity-case-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 11px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--status-color, var(--gray));
+      border-radius: 12px;
+      background: #FFFFFF;
+      box-shadow: 0 7px 18px rgba(45, 36, 48, 0.06);
+    }
+    .entity-case-row[data-status="Untested"] { --status-color: var(--gray); }
+    .entity-case-row[data-status="Passed"] { --status-color: var(--green); }
+    .entity-case-row[data-status="Failed"] { --status-color: var(--red); }
+    .entity-case-row[data-status="Blocked"] { --status-color: var(--blocked); }
+    .entity-case-main { min-width: 0; }
+    .entity-case-title { font-size: 14.8px; line-height: 1.45; overflow-wrap: anywhere; }
+    .entity-case-meta { color: var(--faint); font-family: var(--mono); font-size: 12.4px; line-height: 1.5; white-space: nowrap; }
+    .entity-case-row .tag-list { margin-top: 8px; }
+
+    .entity-picker-block { margin-top: 16px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: #FAF7FC; }
+    .entity-picker-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .entity-picker-head .field-hint { margin: 4px 0 0; }
+    .selection-summary { display: flex; flex-direction: column; gap: 7px; }
+    .selection-summary--empty { color: var(--faint); font-size: 14px; }
+    .selection-summary-title { color: var(--muted); font-size: 14px; }
+    .selection-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .selection-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 27px;
+      padding: 0 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .selection-chip--more { background: var(--lilac-1); color: var(--ink); }
+    .suite-check-list { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow-y: auto; padding-right: 3px; }
+    .suite-check-list .check-row { flex: 0 0 auto; }
+    .suite-check-row { margin-bottom: 0; }
+    .check-row-sub { display: block; margin-top: 2px; color: var(--faint); font-size: 12.8px; line-height: 1.4; }
+
+    .plan-run-list { display: flex; flex-direction: column; gap: 10px; }
+    .plan-run-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #FFFFFF;
+      box-shadow: 0 9px 24px rgba(45, 36, 48, 0.07);
+    }
+    .plan-run-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .plan-run-main { min-width: 0; }
+    .plan-run-title { margin: 4px 0 5px; font-size: 19px; line-height: 1.25; overflow-wrap: anywhere; }
+
+    .picker-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 170px 190px; align-items: end; gap: 10px; margin-bottom: 4px; }
+    .picker-toolbar .search-field input { padding-left: 41px; }
+    .picker-meta { margin: 8px 0; color: var(--faint); font-size: 13px; line-height: 1.4; }
+    .picker-list { display: flex; flex-direction: column; gap: 6px; max-height: min(52vh, 520px); overflow-y: auto; padding-right: 3px; overscroll-behavior: contain; }
+    .picker-item {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #FAF7FC;
+      cursor: pointer;
+    }
+    .picker-item:hover { border-color: var(--line-strong); background: #FFFFFF; }
+    .picker-item input[type="checkbox"] { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--sand); }
+    .picker-item-main { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .picker-item-title { font-size: 14.5px; line-height: 1.4; overflow-wrap: anywhere; }
+    .picker-item-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .picker-item-steps { color: var(--faint); font-family: var(--mono); font-size: 12.3px; }
+    .picker-status-inline { color: var(--muted); font-size: 12.3px; white-space: nowrap; }
+    .picker-status-inline strong { color: var(--ink); }
+    .picker-empty { padding: 24px 18px; border: 1px dashed var(--line-strong); border-radius: 12px; background: #FAF7FC; color: var(--muted); text-align: center; font-size: 14.5px; }
+    .picker-foot { justify-content: space-between; }
+    .picker-selected { color: var(--muted); font-size: 14px; }
+    .modal-foot-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+
+    .create-menu { display: flex; flex-direction: column; gap: 10px; padding: 16px 20px 4px; }
+    .create-option {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      min-height: 66px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #FAF7FC;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+    }
+    .create-option:hover { border-color: var(--line-strong); background: #FFFFFF; }
+    .create-option-icon { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 12px; background: var(--lilac-1); color: var(--ink); }
+    .create-option-icon .icon { width: 22px; height: 22px; }
+    .create-option-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .create-option-text strong { font-size: 16px; line-height: 1.3; }
+    .create-option-text small { color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+    .auto-target { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; padding: 16px 18px; }
+    .auto-target-main { min-width: 0; }
+    .auto-target h2 { margin: 2px 0 4px; font-size: 17.5px; line-height: 1.3; overflow-wrap: anywhere; }
+    .auto-target p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+
+    .mobile-more-list { display: flex; flex-direction: column; gap: 8px; }
+    .mobile-more-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      min-height: 52px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #FAF7FC;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .mobile-more-item .icon { color: var(--lilac-4); }
+    .mobile-more-item:hover, .mobile-more-item.is-active { border-color: var(--line-strong); background: var(--lilac-1); }
+    .modal-scroll--more { padding-top: 14px; padding-bottom: 14px; }
+
+    @media (min-width: 901px) {
+      .topbar-inner { flex-wrap: wrap; row-gap: 2px; }
+      .brand { order: 1; }
+      .topbar-actions { order: 2; }
+      .desktop-nav {
+        order: 3;
+        flex: 0 0 100%;
+        flex-wrap: wrap;
+        row-gap: 2px;
+        gap: 4px;
+        margin-left: 0;
+        padding-top: 2px;
+      }
+      .desktop-nav .nav-link { padding: 0 11px; gap: 7px; font-size: 14.6px; }
+      .desktop-nav .nav-link .icon { width: 17px; height: 17px; }
+    }
+
+    @media (max-width: 900px) {
+      .btn-header-code .show-sm { display: none; }
+      .btn-header-code, .btn-create {
+        flex: 0 0 44px;
+        width: 44px;
+        min-height: 44px;
+        padding: 0;
+        gap: 0;
+        justify-content: center;
+      }
+      .mobile-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .entity-card { grid-template-columns: 1fr; align-items: start; }
+      .entity-card-actions { justify-content: flex-start; width: 100%; }
+      .entity-card-actions .btn { flex: 1 1 auto; }
+      .entity-hero { flex-direction: column; align-items: stretch; }
+      .entity-hero-actions { justify-content: flex-start; width: 100%; max-width: none; }
+      .entity-hero-actions .btn { flex: 1 1 140px; }
+      .entity-section-head { align-items: flex-start; flex-direction: column; }
+      .entity-case-row { grid-template-columns: auto minmax(0, 1fr); }
+      .entity-case-meta { grid-column: 1 / -1; white-space: normal; }
+      .entity-case-title { font-size: 14.2px; }
+      .plan-run-head { flex-direction: column; align-items: stretch; }
+      .plan-run-head .btn { width: 100%; }
+      .picker-toolbar { grid-template-columns: 1fr; }
+      .list-toolbar { grid-template-columns: 1fr; }
+      .picker-list, .suite-check-list { max-height: none; overflow: visible; }
+      .picker-foot { align-items: stretch; }
+      .picker-selected { flex: 1 1 100%; }
+      .modal-foot-actions { width: 100%; }
+      .modal-foot-actions .btn { flex: 1 1 0; }
+      .create-menu { padding-left: 16px; padding-right: 16px; }
+      .auto-target { align-items: flex-start; }
+      .auto-target .btn { width: 100%; }
+      .modal-backdrop[data-modal="create-menu"], .modal-backdrop[data-modal="mobile-more"] {
+        align-items: flex-end;
+        justify-content: center;
+        padding: 16px 0 0;
+      }
+      .modal--narrow {
+        width: 100%;
+        height: auto;
+        max-height: calc(100vh - 32px);
+        max-height: calc(100dvh - 32px);
+        margin-top: auto;
+        border-radius: 18px 18px 0 0;
+        border-bottom: 0;
+      }
+      .entity-title { font-size: 23px; }
+    }
+
+    @media (max-width: 379px) {
+      .mobile-nav-btn { font-size: 10.6px; }
+      .topbar-inner { gap: 6px; }
+      .brand-name { font-size: 14px; letter-spacing: 0.015em; }
+      .entity-hero-actions .btn { flex-basis: 100%; }
+    }
+
+    @media (min-width: 370px) and (max-width: 900px) {
+      .btn-header-code {
+        flex: 0 0 auto;
+        width: auto;
+        padding: 0 10px;
+        gap: 7px;
+      }
+      .btn-header-code .show-sm { display: inline; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -2012,6 +2360,18 @@
     </symbol>
     <symbol id="i-auto" viewBox="0 0 24 24">
       <path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4.5 15.5v3.2a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-3.2"/>
+    </symbol>
+    <symbol id="i-suite" viewBox="0 0 24 24">
+      <path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>
+    </symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24">
+      <rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>
+    </symbol>
+    <symbol id="i-more" viewBox="0 0 24 24">
+      <path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24">
+      <path d="m11 5-7 7 7 7"/><path d="M4 12h16"/>
     </symbol>
     <symbol id="i-code" viewBox="0 0 24 24">
       <path d="m8.5 5-5 7 5 7M15.5 5l5 7-5 7"/>
@@ -2061,12 +2421,33 @@
           </span>
         </button>
 
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-header-code" type="button" data-action="open-progress" aria-label="Код прогресса">
+            <svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>
+            <span class="hide-sm">Код прогресса</span>
+            <span class="show-sm">Код</span>
+          </button>
+          <button class="btn btn-primary btn-create" type="button" data-action="open-create-menu" aria-label="Создать тест-сьют, тест-ран или тест-план">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            <span class="hide-sm">Создать</span>
+          </button>
+        </div>
+
         <nav class="desktop-nav" aria-label="Основная навигация">
           <button class="nav-link" type="button" data-nav="dashboard" aria-current="page">
             <svg class="icon" aria-hidden="true"><use href="#i-dashboard"></use></svg>Сводка
           </button>
           <button class="nav-link" type="button" data-nav="cases">
             <svg class="icon" aria-hidden="true"><use href="#i-cases"></use></svg>Кейсы
+          </button>
+          <button class="nav-link" type="button" data-nav="suites">
+            <svg class="icon" aria-hidden="true"><use href="#i-suite"></use></svg>Тест-сьюты
+          </button>
+          <button class="nav-link" type="button" data-nav="runs">
+            <svg class="icon" aria-hidden="true"><use href="#i-run"></use></svg>Тест-раны
+          </button>
+          <button class="nav-link" type="button" data-nav="plans">
+            <svg class="icon" aria-hidden="true"><use href="#i-plan"></use></svg>Тест-планы
           </button>
           <button class="nav-link" type="button" data-nav="run">
             <svg class="icon" aria-hidden="true"><use href="#i-run"></use></svg>Прогон
@@ -2075,14 +2456,6 @@
             <svg class="icon" aria-hidden="true"><use href="#i-auto"></use></svg>Автотесты
           </button>
         </nav>
-
-        <div class="topbar-actions">
-          <button class="btn btn-secondary btn-header-code" type="button" data-action="open-progress" aria-label="Код прогресса">
-            <svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>
-            <span class="hide-sm">Код прогресса</span>
-            <span class="show-sm">Код</span>
-          </button>
-        </div>
       </div>
     </header>
 
@@ -2116,6 +2489,9 @@
             <p class="page-sub">Единый плоский список. Модуль и зона проверки задаются тегами, а не отдельными разделами.</p>
           </div>
           <div class="head-actions">
+            <button class="btn btn-secondary" type="button" data-action="pick-backup-file">
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>Импорт JSON
+            </button>
             <button class="btn btn-secondary" type="button" data-action="export-all-cases">
               <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Экспорт JSON
             </button>
@@ -2124,6 +2500,7 @@
             </button>
           </div>
         </div>
+        <input type="file" id="backupFile" accept=".json,application/json" class="sr-only" tabindex="-1" aria-hidden="true">
 
         <div class="panel cases-toolbar" role="search" aria-label="Фильтры тест-кейсов">
           <div class="search-field">
@@ -2179,7 +2556,7 @@
           <div class="page-title-wrap">
             <div class="eyebrow">Полевые испытания</div>
             <h1 id="runTitle">Прогон</h1>
-            <p class="page-sub">Открывайте кейс, отмечайте шаги и фиксируйте фактические результаты. Всё сохраняется автоматически.</p>
+            <p class="page-sub">Общий прогон по всей библиотеке тест-кейсов. Для локальных прогонов по тест-сьютам используйте раздел «Тест-раны». Открывайте кейс, отмечайте шаги и фиксируйте результаты — всё сохраняется автоматически.</p>
           </div>
           <div class="head-actions">
             <button class="btn btn-danger" type="button" data-action="reset-run">
@@ -2199,9 +2576,10 @@
           <div class="page-title-wrap">
             <div class="eyebrow">Машинный зачёт</div>
             <h1 id="autoTitle">Импорт автотестов</h1>
-            <p class="page-sub">Вставьте JSON или загрузите report.json от Pytest / Selenium / API-прогона — статусы и комментарии встанут в кейсы автоматически.</p>
+            <p class="page-sub">Вставьте JSON или загрузите report.json от Pytest / Selenium / API-прогона — статусы и комментарии встанут в кейсы и активный тест-ран или тест-план.</p>
           </div>
         </div>
+        <div id="autoTargetInfo"></div>
 
         <div class="auto-layout">
           <section class="panel panel-pad" aria-labelledby="autoImportTitle">
@@ -2260,6 +2638,98 @@
           </aside>
         </div>
       </section>
+
+      <!-- Тест-сьюты -->
+      <section class="view" id="view-suites" data-view="suites" aria-labelledby="suitesTitle" hidden>
+        <div class="page-head">
+          <div class="page-title-wrap">
+            <div class="eyebrow">Коллекции проверок</div>
+            <h1 id="suitesTitle">Тест-сьюты</h1>
+            <p class="page-sub">Наборы тест-кейсов для повторных проверок и запусков. Один тест-кейс может входить в несколько тест-сьютов.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-primary" type="button" data-action="new-suite">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Создать тест-сьют
+            </button>
+          </div>
+        </div>
+        <div class="panel list-toolbar list-toolbar--single" id="suitesToolbar" role="search" aria-label="Поиск тест-сьютов">
+          <div class="search-field">
+            <label class="sr-only" for="suiteSearch">Поиск тест-сьютов</label>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="suiteSearch" type="search" placeholder="Поиск по названию или описанию" autocomplete="off" enterkeyhint="search">
+          </div>
+        </div>
+        <div id="suitesContent"></div>
+      </section>
+
+      <!-- Тест-раны -->
+      <section class="view" id="view-runs" data-view="runs" aria-labelledby="runsTitle" hidden>
+        <div class="page-head">
+          <div class="page-title-wrap">
+            <div class="eyebrow">Локальные прогоны</div>
+            <h1 id="runsTitle">Тест-раны</h1>
+            <p class="page-sub">Прогоны по выбранным тест-сьютам и отдельным тест-кейсам. В каждом тест-ране свои статусы, комментарии по шагам и прогресс.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-primary" type="button" data-action="new-run">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Создать тест-ран
+            </button>
+          </div>
+        </div>
+        <div class="panel list-toolbar" id="runsToolbar" role="search" aria-label="Фильтры тест-ранов">
+          <div class="search-field">
+            <label class="sr-only" for="runSearch">Поиск тест-ранов</label>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="runSearch" type="search" placeholder="Поиск по названию, описанию или тест-сьюту" autocomplete="off" enterkeyhint="search">
+          </div>
+          <label class="filter-field" for="runStatusFilter">
+            <span>Статус</span>
+            <select id="runStatusFilter">
+              <option value="all">Все</option>
+              <option value="failed">Есть Failed</option>
+              <option value="blocked">Есть Blocked</option>
+              <option value="untested">Есть Untested</option>
+              <option value="passed">Все Passed</option>
+            </select>
+          </label>
+        </div>
+        <div id="runsContent"></div>
+      </section>
+
+      <!-- Тест-планы -->
+      <section class="view" id="view-plans" data-view="plans" aria-labelledby="plansTitle" hidden>
+        <div class="page-head">
+          <div class="page-title-wrap">
+            <div class="eyebrow">Комплексные проверки</div>
+            <h1 id="plansTitle">Тест-планы</h1>
+            <p class="page-sub">Несколько тест-ранов в одном плане: общий прогресс и сводка статусов по каждому тест-рану.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-primary" type="button" data-action="new-plan">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Создать тест-план
+            </button>
+          </div>
+        </div>
+        <div class="panel list-toolbar" id="plansToolbar" role="search" aria-label="Фильтры тест-планов">
+          <div class="search-field">
+            <label class="sr-only" for="planSearch">Поиск тест-планов</label>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="planSearch" type="search" placeholder="Поиск по названию, описанию или тест-рану" autocomplete="off" enterkeyhint="search">
+          </div>
+          <label class="filter-field" for="planStatusFilter">
+            <span>Статус</span>
+            <select id="planStatusFilter">
+              <option value="all">Все</option>
+              <option value="failed">Есть Failed</option>
+              <option value="blocked">Есть Blocked</option>
+              <option value="untested">Есть Untested</option>
+              <option value="passed">Все Passed</option>
+            </select>
+          </label>
+        </div>
+        <div id="plansContent"></div>
+      </section>
     </main>
 
     <nav class="mobile-nav" aria-label="Мобильная навигация">
@@ -2274,6 +2744,9 @@
       </button>
       <button class="mobile-nav-btn" type="button" data-nav="auto">
         <svg class="icon" aria-hidden="true"><use href="#i-auto"></use></svg>Автотесты
+      </button>
+      <button class="mobile-nav-btn" type="button" data-action="open-more-menu" data-mobile-more aria-label="Все разделы">
+        <svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg>Ещё
       </button>
     </nav>
   </div>
@@ -2294,14 +2767,15 @@
       /* ============================================================
          Константы и состояние
          ============================================================ */
-      const APP_VERSION = 1;
+      const APP_VERSION = 2;
       const STORAGE_KEY = 'yuzhny-arsenal-qa-v1';
       const STATUSES = ['Untested', 'Passed', 'Failed', 'Blocked'];
       const RUN_STATUS_ORDER = ['Passed', 'Failed', 'Blocked', 'Untested'];
       const PRIORITIES = ['Low', 'Medium', 'High', 'Critical'];
       const PRIORITY_WEIGHT = { Critical: 4, High: 3, Medium: 2, Low: 1 };
       const STATUS_SORT_WEIGHT = { Failed: 1, Blocked: 2, Untested: 3, Passed: 4 };
-      const VIEWS = ['dashboard', 'cases', 'run', 'auto'];
+      const VIEWS = ['dashboard', 'cases', 'run', 'auto', 'suites', 'runs', 'plans'];
+      const MOBILE_DIRECT_VIEWS = ['dashboard', 'cases', 'run', 'auto'];
       const MAX_FILE_BYTES = 5 * 1024 * 1024;
       const DEFAULT_AUTO_HINT = 'Можно вставить текст вручную или выбрать файл. Размер файла — до 5 МБ.';
       const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -2364,6 +2838,9 @@
       }
       function caseWord(count) { return plural(count, 'кейс', 'кейса', 'кейсов'); }
       function stepWord(count) { return plural(count, 'шаг', 'шага', 'шагов'); }
+      function suiteWord(count) { return plural(count, 'тест-сьют', 'тест-сьюта', 'тест-сьютов'); }
+      function runWord(count) { return plural(count, 'тест-ран', 'тест-рана', 'тест-ранов'); }
+      function planWord(count) { return plural(count, 'тест-план', 'тест-плана', 'тест-планов'); }
       function percent(part, total) {
         return total > 0 ? Math.round((part / total) * 100) : 0;
       }
@@ -2410,7 +2887,16 @@
          }
          ============================================================ */
       function emptyState() {
-        return { version: APP_VERSION, nextCaseNumber: 1, cases: [] };
+        return {
+          version: APP_VERSION,
+          nextCaseNumber: 1,
+          cases: [],
+          suites: [],
+          testRuns: [],
+          testPlans: [],
+          activeRunId: null,
+          activePlanId: null
+        };
       }
 
       function normalizeCase(raw, index) {
@@ -2496,6 +2982,128 @@
         };
       }
 
+      function emptyResult() {
+        return { status: 'Untested', comment: '', failedStepId: null, stepResults: {}, source: null, updatedAt: nowIso() };
+      }
+
+      function resolveIdList(values, lookupByKey) {
+        const result = [];
+        const seen = new Set();
+        if (!Array.isArray(values)) return result;
+        values.forEach((value) => {
+          if (typeof value !== 'string') return;
+          const item = lookupByKey.get(value.trim().toLowerCase());
+          if (!item) return;
+          const key = item.id.toLowerCase();
+          if (seen.has(key)) return;
+          seen.add(key);
+          result.push(item.id);
+        });
+        return result;
+      }
+
+      function resolveEntityId(value, lookupByKey) {
+        if (typeof value !== 'string') return null;
+        const item = lookupByKey.get(value.trim().toLowerCase());
+        return item ? item.id : null;
+      }
+
+      function normalizeStoredResult(raw, caseItem) {
+        const result = emptyResult();
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return result;
+        const status = normalizeStatus(raw.status);
+        if (status) result.status = status;
+        if (typeof raw.comment === 'string') result.comment = raw.comment;
+        if (raw.source === 'manual' || raw.source === 'auto') result.source = raw.source;
+        if (typeof raw.failedStepId === 'string' && caseItem.steps.some((step) => step.id === raw.failedStepId)) {
+          result.failedStepId = raw.failedStepId;
+        }
+        if (raw.stepResults && typeof raw.stepResults === 'object' && !Array.isArray(raw.stepResults)) {
+          caseItem.steps.forEach((step) => {
+            const value = raw.stepResults[step.id];
+            if (value && typeof value === 'object' && !Array.isArray(value)) {
+              result.stepResults[step.id] = {
+                done: Boolean(value.done),
+                actual: typeof value.actual === 'string' ? value.actual : ''
+              };
+            }
+          });
+        }
+        if (isIsoDate(raw.updatedAt)) result.updatedAt = raw.updatedAt;
+        return result;
+      }
+
+      function requireEntityName(raw, label, index) {
+        const name = typeof raw.name === 'string' ? raw.name.trim() : '';
+        if (!name) throw new Error(`${label} №${index + 1}: не указано название.`);
+        if (name.length > 200) throw new Error(`${label}: название длиннее 200 символов.`);
+        return name;
+      }
+
+      function entityId(raw, prefix) {
+        const id = typeof raw.id === 'string' ? raw.id.trim() : '';
+        if (!id) return uid(prefix);
+        if (id.length > 80) throw new Error(`ID «${truncate(id, 40)}» длиннее 80 символов.`);
+        return id;
+      }
+
+      function normalizeSuite(raw, index, caseByKey) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+          throw new Error(`Тест-сьют №${index + 1}: ожидается объект.`);
+        }
+        return {
+          id: entityId(raw, 'suite'),
+          name: requireEntityName(raw, 'Тест-сьют', index),
+          description: typeof raw.description === 'string' ? raw.description : '',
+          caseIds: resolveIdList(raw.caseIds, caseByKey),
+          createdAt: isIsoDate(raw.createdAt) ? raw.createdAt : nowIso(),
+          updatedAt: isIsoDate(raw.updatedAt) ? raw.updatedAt : nowIso()
+        };
+      }
+
+      function normalizeRun(raw, index, caseByKey, suiteByKey) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+          throw new Error(`Тест-ран №${index + 1}: ожидается объект.`);
+        }
+        const caseIds = resolveIdList(raw.caseIds, caseByKey);
+        const rawResults = raw.results && typeof raw.results === 'object' && !Array.isArray(raw.results) ? raw.results : {};
+        const rawResultKeys = Object.keys(rawResults);
+        const results = {};
+        caseIds.forEach((caseId) => {
+          const caseItem = caseByKey.get(caseId.toLowerCase());
+          let rawResult = rawResults[caseId];
+          if (rawResult === undefined) {
+            const key = rawResultKeys.find((candidate) => candidate.toLowerCase() === caseId.toLowerCase());
+            if (key !== undefined) rawResult = rawResults[key];
+          }
+          results[caseId] = normalizeStoredResult(rawResult, caseItem);
+        });
+        return {
+          id: entityId(raw, 'run'),
+          name: requireEntityName(raw, 'Тест-ран', index),
+          description: typeof raw.description === 'string' ? raw.description : '',
+          suiteIds: resolveIdList(raw.suiteIds, suiteByKey),
+          caseIds,
+          results,
+          createdAt: isIsoDate(raw.createdAt) ? raw.createdAt : nowIso(),
+          updatedAt: isIsoDate(raw.updatedAt) ? raw.updatedAt : nowIso()
+        };
+      }
+
+      function normalizePlan(raw, index, runByKey) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+          throw new Error(`Тест-план №${index + 1}: ожидается объект.`);
+        }
+        return {
+          id: entityId(raw, 'plan'),
+          name: requireEntityName(raw, 'Тест-план', index),
+          description: typeof raw.description === 'string' ? raw.description : '',
+          runIds: resolveIdList(raw.runIds, runByKey),
+          createdAt: isIsoDate(raw.createdAt) ? raw.createdAt : nowIso(),
+          updatedAt: isIsoDate(raw.updatedAt) ? raw.updatedAt : nowIso()
+        };
+      }
+
       function normalizeState(raw) {
         if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
           throw new Error('Некорректный формат данных.');
@@ -2514,6 +3122,49 @@
           seenIds.add(key);
           cases.push(normalized);
         });
+        const caseByKey = new Map(cases.map((item) => [item.id.toLowerCase(), item]));
+
+        if (raw.suites !== undefined && raw.suites !== null && !Array.isArray(raw.suites)) {
+          throw new Error('Поле suites должно быть массивом тест-сьютов.');
+        }
+        const suites = [];
+        const seenSuiteIds = new Set();
+        (raw.suites || []).forEach((item, index) => {
+          const normalized = normalizeSuite(item, index, caseByKey);
+          const key = normalized.id.toLowerCase();
+          if (seenSuiteIds.has(key)) throw new Error(`Повторяющийся ID тест-сьюта: ${normalized.id}.`);
+          seenSuiteIds.add(key);
+          suites.push(normalized);
+        });
+        const suiteByKey = new Map(suites.map((item) => [item.id.toLowerCase(), item]));
+
+        if (raw.testRuns !== undefined && raw.testRuns !== null && !Array.isArray(raw.testRuns)) {
+          throw new Error('Поле testRuns должно быть массивом тест-ранов.');
+        }
+        const testRuns = [];
+        const seenRunIds = new Set();
+        (raw.testRuns || []).forEach((item, index) => {
+          const normalized = normalizeRun(item, index, caseByKey, suiteByKey);
+          const key = normalized.id.toLowerCase();
+          if (seenRunIds.has(key)) throw new Error(`Повторяющийся ID тест-рана: ${normalized.id}.`);
+          seenRunIds.add(key);
+          testRuns.push(normalized);
+        });
+        const runByKey = new Map(testRuns.map((item) => [item.id.toLowerCase(), item]));
+
+        if (raw.testPlans !== undefined && raw.testPlans !== null && !Array.isArray(raw.testPlans)) {
+          throw new Error('Поле testPlans должно быть массивом тест-планов.');
+        }
+        const testPlans = [];
+        const seenPlanIds = new Set();
+        (raw.testPlans || []).forEach((item, index) => {
+          const normalized = normalizePlan(item, index, runByKey);
+          const key = normalized.id.toLowerCase();
+          if (seenPlanIds.has(key)) throw new Error(`Повторяющийся ID тест-плана: ${normalized.id}.`);
+          seenPlanIds.add(key);
+          testPlans.push(normalized);
+        });
+        const planByKey = new Map(testPlans.map((item) => [item.id.toLowerCase(), item]));
 
         let maxNumber = 0;
         cases.forEach((item) => {
@@ -2527,7 +3178,16 @@
           maxNumber + 1
         );
 
-        return { version: APP_VERSION, nextCaseNumber, cases };
+        return {
+          version: APP_VERSION,
+          nextCaseNumber,
+          cases,
+          suites,
+          testRuns,
+          testPlans,
+          activeRunId: resolveEntityId(raw.activeRunId, runByKey),
+          activePlanId: resolveEntityId(raw.activePlanId, planByKey)
+        };
       }
 
       function ensureResultShape(item) {
@@ -2554,6 +3214,131 @@
         const used = new Set(state.cases.map((item) => item.id.toLowerCase()));
         while (used.has(`ya-${pad3(number)}`)) number += 1;
         return { id: `YA-${pad3(number)}`, number };
+      }
+
+      function getSuiteById(id) {
+        const key = String(id ?? '').trim().toLowerCase();
+        return state.suites.find((item) => item.id.toLowerCase() === key) || null;
+      }
+      function getRunById(id) {
+        const key = String(id ?? '').trim().toLowerCase();
+        return state.testRuns.find((item) => item.id.toLowerCase() === key) || null;
+      }
+      function getPlanById(id) {
+        const key = String(id ?? '').trim().toLowerCase();
+        return state.testPlans.find((item) => item.id.toLowerCase() === key) || null;
+      }
+      function getSuiteCases(suite) {
+        if (!suite) return [];
+        return suite.caseIds.map((caseId) => getCaseById(caseId)).filter(Boolean);
+      }
+      function getRunCases(run) {
+        if (!run) return [];
+        return run.caseIds.map((caseId) => getCaseById(caseId)).filter(Boolean);
+      }
+      function getRunResult(run, caseId) {
+        if (!run || !run.results) return null;
+        return run.results[caseId] || null;
+      }
+      function ensureRunResult(run, caseId) {
+        const caseItem = getCaseById(caseId);
+        if (!run || !caseItem) return null;
+        if (!run.results || typeof run.results !== 'object' || Array.isArray(run.results)) run.results = {};
+        if (!run.results[caseItem.id]) run.results[caseItem.id] = emptyResult();
+        return run.results[caseItem.id];
+      }
+      function copyResultFromCase(caseItem) {
+        return normalizeStoredResult({
+          status: caseItem.status,
+          comment: caseItem.comment,
+          failedStepId: caseItem.failedStepId,
+          stepResults: caseItem.stepResults,
+          source: caseItem.source,
+          updatedAt: nowIso()
+        }, caseItem);
+      }
+      function getRunCaseItem(run, caseId) {
+        const caseItem = getCaseById(caseId);
+        if (!caseItem) return null;
+        const result = (run.results && run.results[caseItem.id]) || null;
+        const status = result && STATUSES.includes(result.status) ? result.status : 'Untested';
+        return {
+          ...caseItem,
+          status,
+          comment: result && typeof result.comment === 'string' ? result.comment : '',
+          failedStepId: result && result.failedStepId ? result.failedStepId : null,
+          stepResults: result && result.stepResults && typeof result.stepResults === 'object' && !Array.isArray(result.stepResults) ? result.stepResults : {},
+          source: result && (result.source === 'manual' || result.source === 'auto') ? result.source : null,
+          updatedAt: result && isIsoDate(result.updatedAt) ? result.updatedAt : caseItem.updatedAt,
+          _runId: run.id,
+          _runName: run.name
+        };
+      }
+      function getRunCounts(run) {
+        const counts = { total: 0, Untested: 0, Passed: 0, Failed: 0, Blocked: 0 };
+        if (!run) {
+          counts.executed = 0;
+          counts.passPercent = 0;
+          counts.executedPercent = 0;
+          return counts;
+        }
+        const cases = getRunCases(run);
+        counts.total = cases.length;
+        cases.forEach((caseItem) => {
+          const result = run.results && run.results[caseItem.id];
+          const status = result && STATUSES.includes(result.status) ? result.status : 'Untested';
+          counts[status] += 1;
+        });
+        counts.executed = counts.Passed + counts.Failed + counts.Blocked;
+        counts.passPercent = percent(counts.Passed, counts.total);
+        counts.executedPercent = percent(counts.executed, counts.total);
+        return counts;
+      }
+      function getPlanCounts(plan) {
+        const counts = { total: 0, Untested: 0, Passed: 0, Failed: 0, Blocked: 0 };
+        if (!plan) {
+          counts.executed = 0;
+          counts.passPercent = 0;
+          counts.executedPercent = 0;
+          return counts;
+        }
+        plan.runIds.forEach((runId) => {
+          const run = getRunById(runId);
+          if (!run) return;
+          const runCounts = getRunCounts(run);
+          counts.total += runCounts.total;
+          counts.Untested += runCounts.Untested;
+          counts.Passed += runCounts.Passed;
+          counts.Failed += runCounts.Failed;
+          counts.Blocked += runCounts.Blocked;
+        });
+        counts.executed = counts.Passed + counts.Failed + counts.Blocked;
+        counts.passPercent = percent(counts.Passed, counts.total);
+        counts.executedPercent = percent(counts.executed, counts.total);
+        return counts;
+      }
+      function setActiveRun(runId) {
+        state.activeRunId = runId || null;
+        state.activePlanId = null;
+        saveNow();
+        renderAutoTargetInfo();
+      }
+      function setActivePlan(planId) {
+        state.activePlanId = planId || null;
+        state.activeRunId = null;
+        saveNow();
+        renderAutoTargetInfo();
+      }
+      function getActiveImportTarget() {
+        if (state.activeRunId) {
+          const run = getRunById(state.activeRunId);
+          if (run) return { type: 'run', run };
+        }
+        if (state.activePlanId) {
+          const plan = getPlanById(state.activePlanId);
+          if (plan) return { type: 'plan', plan };
+        }
+        return { type: 'library' };
       }
 
       /* ============================================================
@@ -2766,13 +3551,25 @@
       let state = loadState();
       const ui = {
         tab: 'dashboard',
-        filters: { q: '', status: 'all', tag: 'all', priority: 'all', sort: 'id' },
+        filters: {
+          q: '', status: 'all', tag: 'all', priority: 'all', sort: 'id',
+          suiteQuery: '', runQuery: '', runStatus: 'all', planQuery: '', planStatus: 'all'
+        },
         importText: '',
-        importResult: null
+        importResult: null,
+        selectedSuiteId: null,
+        selectedRunId: null,
+        selectedPlanId: null,
+        runBackPlanId: null
       };
 
       let caseEditor = null;
       let runnerCaseId = null;
+      let runnerRunId = null;
+      let suiteEditor = null;
+      let runEditor = null;
+      let planEditor = null;
+      let pickerState = null;
       let confirmAction = null;
       let saveTimer = null;
       let toastTimer = null;
@@ -3093,6 +3890,12 @@
           if (active) button.setAttribute('aria-current', 'page');
           else button.removeAttribute('aria-current');
         });
+        const directMobile = MOBILE_DIRECT_VIEWS.includes(tab);
+        $$('.mobile-nav-btn[data-mobile-more]').forEach((button) => {
+          button.classList.toggle('is-active', !directMobile);
+          if (!directMobile) button.setAttribute('aria-current', 'page');
+          else button.removeAttribute('aria-current');
+        });
       }
 
       function renderView(tab) {
@@ -3100,13 +3903,24 @@
         else if (tab === 'cases') renderCaseList();
         else if (tab === 'run') renderRun();
         else if (tab === 'auto') syncAutoView();
+        else if (tab === 'suites') renderSuitesView();
+        else if (tab === 'runs') renderRunsView();
+        else if (tab === 'plans') renderPlansView();
       }
       function renderActiveView() {
         renderView(ui.tab);
       }
 
-      function navigate(tab) {
+      function navigate(tab, options = {}) {
         if (!VIEWS.includes(tab)) tab = 'dashboard';
+        if (options.resetSelection) {
+          if (tab === 'suites') ui.selectedSuiteId = null;
+          if (tab === 'runs') {
+            ui.selectedRunId = null;
+            ui.runBackPlanId = null;
+          }
+          if (tab === 'plans') ui.selectedPlanId = null;
+        }
         const changed = tab !== ui.tab;
         ui.tab = tab;
         VIEWS.forEach((view) => {
@@ -3116,7 +3930,7 @@
         setActiveNav(tab);
         if (tab === 'cases') syncFilterControls();
         renderView(tab);
-        if (changed) window.scrollTo(0, 0);
+        if (changed || options.resetSelection) window.scrollTo(0, 0);
       }
 
       /* ============================================================
@@ -3190,12 +4004,12 @@
 
       function filterFromDashboard(status) {
         const normalized = status === 'all' ? 'all' : (normalizeStatus(status) || 'all');
-        ui.filters = { q: '', status: normalized, tag: 'all', priority: 'all', sort: 'id' };
+        ui.filters = { ...ui.filters, q: '', status: normalized, tag: 'all', priority: 'all', sort: 'id' };
         navigate('cases');
       }
 
       function resetFilters() {
-        ui.filters = { q: '', status: 'all', tag: 'all', priority: 'all', sort: 'id' };
+        ui.filters = { ...ui.filters, q: '', status: 'all', tag: 'all', priority: 'all', sort: 'id' };
         syncFilterControls();
         renderCaseList();
       }
@@ -3372,7 +4186,7 @@
           { action: 'new-case', iconName: 'plus', title: 'Новый кейс', subtitle: 'Создать проверку вручную' },
           { nav: 'auto', iconName: 'auto', title: 'Импорт автотестов', subtitle: 'JSON от Pytest / Selenium / API' },
           { action: 'open-progress', iconName: 'code', title: 'Код прогресса', subtitle: 'Перенос на другое устройство' },
-          { action: 'export-all-cases', iconName: 'download', title: 'Экспорт всех кейсов', subtitle: 'Полный JSON с определениями и результатами' }
+          { action: 'export-all-cases', iconName: 'download', title: 'Экспорт всех данных', subtitle: 'Кейсы, тест-сьюты, тест-раны, тест-планы и результаты' }
         ].map((item) => {
           const attribute = item.nav ? `data-nav="${item.nav}"` : `data-action="${item.action}"`;
           return `
@@ -3528,6 +4342,1807 @@
             <div class="run-counts">${countsHtml}</div>
           </div>
           <div class="run-list">${rows}</div>`;
+      }
+
+      /* ============================================================
+         Тест-сьюты, тест-раны и тест-планы
+         ============================================================ */
+      function getCountsForCases(items) {
+        const list = Array.isArray(items) ? items : [];
+        const counts = { total: list.length, Untested: 0, Passed: 0, Failed: 0, Blocked: 0 };
+        list.forEach((item) => { counts[item.status] = (counts[item.status] || 0) + 1; });
+        counts.executed = counts.Passed + counts.Failed + counts.Blocked;
+        counts.passPercent = percent(counts.Passed, counts.total);
+        counts.executedPercent = percent(counts.executed, counts.total);
+        return counts;
+      }
+
+      function statusCountsHtml(counts) {
+        return `<div class="run-counts">${RUN_STATUS_ORDER.map((status) => `
+          <span class="run-count run-count--static" data-status="${status}">${status} <strong>${counts[status]}</strong></span>`).join('')}</div>`;
+      }
+
+      function progressSummaryHtml(counts) {
+        return `
+          <div class="entity-progress">
+            <div class="run-progress-row">
+              <div class="progress-bar" role="progressbar" aria-label="Выполнено проверок" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${counts.executedPercent}">
+                <span style="--w: ${counts.executedPercent}%"></span>
+              </div>
+              <span class="progress-label">${counts.executed} / ${counts.total}</span>
+            </div>
+            ${statusCountsHtml(counts)}
+          </div>`;
+      }
+
+      function activeBadgeHtml() {
+        return '<span class="active-badge">Активный</span>';
+      }
+
+      function clearFormError(boxId) {
+        const box = document.getElementById(boxId);
+        if (!box) return;
+        box.textContent = '';
+        box.hidden = true;
+        const form = box.closest('form');
+        if (form) $$('.is-invalid', form).forEach((field) => field.classList.remove('is-invalid'));
+      }
+
+      function showFormError(boxId, message, field = null) {
+        const box = document.getElementById(boxId);
+        if (box) {
+          box.textContent = message;
+          box.hidden = false;
+        }
+        if (field) {
+          field.classList.add('is-invalid');
+          try { field.focus({ preventScroll: false }); } catch (_) { field.focus(); }
+        }
+      }
+
+      function caseSelectionSummaryHtml(ids) {
+        const seen = new Set();
+        const items = [];
+        (ids || []).forEach((id) => {
+          const item = getCaseById(id);
+          if (!item || seen.has(item.id)) return;
+          seen.add(item.id);
+          items.push(item);
+        });
+        if (!items.length) {
+          return '<div class="selection-summary selection-summary--empty">Тест-кейсы пока не выбраны.</div>';
+        }
+        const preview = items.slice(0, 8).map((item) => `
+          <span class="selection-chip" title="${escapeHtml(item.title)}">${escapeHtml(item.id)}</span>`).join('');
+        return `<div class="selection-summary">
+          <div class="selection-summary-title">Выбрано тест-кейсов: <strong>${items.length}</strong></div>
+          <div class="selection-chips">${preview}${items.length > 8 ? `<span class="selection-chip selection-chip--more">+ ещё ${items.length - 8}</span>` : ''}</div>
+        </div>`;
+      }
+
+      function textMatchesQuery(query, ...values) {
+        const term = String(query || '').trim().toLowerCase();
+        if (!term) return true;
+        return values.join(' ').toLowerCase().includes(term);
+      }
+
+      function countsMatchStatusFilter(counts, filter) {
+        if (filter === 'failed') return counts.Failed > 0;
+        if (filter === 'blocked') return counts.Blocked > 0;
+        if (filter === 'untested') return counts.Untested > 0;
+        if (filter === 'passed') return counts.total > 0 && counts.Passed === counts.total;
+        return true;
+      }
+
+      function suiteMatchesListFilter(suite) {
+        const query = ui.filters.suiteQuery || '';
+        return textMatchesQuery(
+          query,
+          suite.name,
+          suite.description,
+          ...getSuiteCases(suite).map((item) => `${item.id} ${item.title}`)
+        );
+      }
+
+      function runMatchesListFilter(run) {
+        const query = ui.filters.runQuery || '';
+        return textMatchesQuery(query, run.name, run.description, ...runSuiteNames(run))
+          && countsMatchStatusFilter(getRunCounts(run), ui.filters.runStatus || 'all');
+      }
+
+      function planMatchesListFilter(plan) {
+        const query = ui.filters.planQuery || '';
+        const runs = plan.runIds.map((runId) => getRunById(runId)).filter(Boolean);
+        return textMatchesQuery(query, plan.name, plan.description, ...runs.map((run) => run.name))
+          && countsMatchStatusFilter(getPlanCounts(plan), ui.filters.planStatus || 'all');
+      }
+
+      function renderSuitesView() {
+        const root = $('#suitesContent');
+        if (!root) return;
+        const suite = ui.selectedSuiteId ? getSuiteById(ui.selectedSuiteId) : null;
+        if (ui.selectedSuiteId && !suite) ui.selectedSuiteId = null;
+        const toolbar = $('#suitesToolbar');
+        if (toolbar) toolbar.hidden = Boolean(suite);
+        if (suite) renderSuiteDetail(root, suite);
+        else renderSuitesList(root);
+      }
+
+      function renderSuitesList(root) {
+        if (!state.suites.length) {
+          const hasCases = state.cases.length > 0;
+          root.innerHTML = emptyStateHtml({
+            iconName: 'suite',
+            title: 'Тест-сьютов пока нет',
+            text: hasCases
+              ? 'Соберите существующие тест-кейсы в тест-сьют, а затем запускайте его в тест-ранах.'
+              : 'Сначала создайте хотя бы один тест-кейс — затем соберите из них тест-сьют.',
+            actions: hasCases
+              ? `<button class="btn btn-primary" type="button" data-action="new-suite">${icon('plus')}Создать тест-сьют</button>`
+              : `<button class="btn btn-primary" type="button" data-action="new-case">${icon('plus')}Создать тест-кейс</button>
+                 <button class="btn btn-secondary" type="button" data-action="new-suite">${icon('suite')}Создать тест-сьют</button>`
+          });
+          return;
+        }
+        const filtered = state.suites.filter(suiteMatchesListFilter);
+        if (!filtered.length) {
+          root.innerHTML = emptyStateHtml({
+            iconName: 'search',
+            title: 'Ничего не найдено',
+            text: 'Измените поисковый запрос по тест-сьютам.',
+            compact: true,
+            actions: `<button class="btn btn-secondary" type="button" data-action="reset-suite-filter">Сбросить поиск</button>`
+          });
+          return;
+        }
+        root.innerHTML = `<div class="entity-list">${filtered.map(suiteCardHtml).join('')}</div>`;
+      }
+
+      function suiteCardHtml(suite) {
+        const cases = getSuiteCases(suite);
+        const description = suite.description.trim();
+        return `
+          <article class="entity-card" data-entity="suite" data-id="${escapeHtml(suite.id)}">
+            <div class="entity-card-main">
+              <div class="entity-card-top">
+                <span class="entity-kicker">Тест-сьют</span>
+                <span class="entity-card-count">${cases.length} ${caseWord(cases.length)}</span>
+              </div>
+              <h2 class="entity-card-title">${escapeHtml(suite.name)}</h2>
+              <p class="entity-card-desc${description ? '' : ' is-empty'}">${escapeHtml(description || 'Без описания.')}</p>
+              <div class="entity-card-meta">
+                <span class="entity-meta-item">${icon('cases', 'icon icon--sm')}${cases.length} ${caseWord(cases.length)}</span>
+                <span class="entity-meta-item">${icon('edit', 'icon icon--sm')}Обновлён ${escapeHtml(formatDateTime(suite.updatedAt))}</span>
+              </div>
+            </div>
+            <div class="entity-card-actions">
+              <button class="btn btn-secondary" type="button" data-action="edit-suite" data-id="${escapeHtml(suite.id)}">
+                ${icon('edit')}<span>Изменить</span>
+              </button>
+              <button class="btn btn-primary" type="button" data-action="open-suite" data-id="${escapeHtml(suite.id)}">
+                ${icon('chevron-right')}<span>Открыть</span>
+              </button>
+            </div>
+          </article>`;
+      }
+
+      function renderSuiteDetail(root, suite) {
+        const cases = getSuiteCases(suite);
+        const counts = getCountsForCases(cases);
+        const description = suite.description.trim();
+        const emptyBlock = emptyStateHtml({
+          iconName: 'cases',
+          title: 'В тест-сьюте пока нет тест-кейсов',
+          text: state.cases.length
+            ? 'Добавьте существующие тест-кейсы, чтобы использовать тест-сьют в тест-ранах.'
+            : 'Сначала создайте тест-кейсы в библиотеке, затем добавьте их в тест-сьют.',
+          compact: true,
+          actions: state.cases.length
+            ? `<button class="btn btn-primary" type="button" data-action="edit-suite" data-id="${escapeHtml(suite.id)}">${icon('plus')}Добавить тест-кейсы</button>`
+            : `<button class="btn btn-primary" type="button" data-action="new-case">${icon('plus')}Создать тест-кейс</button>`
+        });
+        root.innerHTML = `
+          <div class="detail-topline">
+            <button class="btn btn-ghost back-link" type="button" data-action="back-suites">
+              ${icon('arrow-left')}Все тест-сьюты
+            </button>
+          </div>
+          <section class="panel entity-hero">
+            <div class="entity-hero-main">
+              <div class="eyebrow">Тест-сьют</div>
+              <h2 class="entity-title">${escapeHtml(suite.name)}</h2>
+              <p class="entity-description${description ? '' : ' is-empty'}">${escapeHtml(description || 'Без описания.')}</p>
+              <div class="entity-meta-row">
+                <span class="entity-meta-item">${icon('cases')}${cases.length} ${caseWord(cases.length)}</span>
+                <span class="entity-meta-item">${icon('edit')}Обновлён ${escapeHtml(formatDateTime(suite.updatedAt))}</span>
+              </div>
+            </div>
+            <div class="entity-hero-actions">
+              <button class="btn btn-secondary" type="button" data-action="edit-suite" data-id="${escapeHtml(suite.id)}">
+                ${icon('edit')}Изменить
+              </button>
+              <button class="btn btn-danger" type="button" data-action="delete-suite" data-id="${escapeHtml(suite.id)}">
+                ${icon('trash')}Удалить
+              </button>
+            </div>
+          </section>
+          <div class="entity-section-head">
+            <div>
+              <h2>Тест-кейсы в тест-сьюте</h2>
+              <p>Статусы показаны по библиотеке тест-кейсов.</p>
+            </div>
+            ${cases.length ? statusCountsHtml(counts) : ''}
+          </div>
+          ${cases.length
+            ? `<div class="entity-case-list">${cases.map(suiteCaseRowHtml).join('')}</div>`
+            : emptyBlock}`;
+      }
+
+      function suiteCaseRowHtml(item) {
+        const done = getDoneSteps(item);
+        return `
+          <article class="entity-case-row" data-status="${escapeHtml(item.status)}">
+            <span class="status-pill ${statusClass(item.status)}">${escapeHtml(item.status)}</span>
+            <div class="entity-case-main">
+              <div class="entity-case-title"><strong>${escapeHtml(item.id)}</strong> ${escapeHtml(item.title)}</div>
+              ${item.tags.length ? tagListHtml(item.tags) : ''}
+            </div>
+            <span class="entity-case-meta">${item.steps.length} ${stepWord(item.steps.length)}${done ? ` · выполнено ${done}` : ''}</span>
+          </article>`;
+      }
+
+      function openSuiteEditor(suiteId = null) {
+        const existing = suiteId ? getSuiteById(suiteId) : null;
+        if (suiteId && !existing) {
+          toast('Тест-сьют не найден: возможно, он был удалён.', 'error');
+          return;
+        }
+        suiteEditor = {
+          mode: existing ? 'edit' : 'create',
+          id: existing ? existing.id : null,
+          selectedCaseIds: existing ? existing.caseIds.slice() : []
+        };
+        openModal({
+          id: 'suite-editor',
+          className: 'modal--entity',
+          html: suiteEditorHtml(),
+          labelledBy: 'suiteEditorTitle',
+          onClose: () => { suiteEditor = null; }
+        });
+      }
+
+      function suiteEditorHtml() {
+        if (!suiteEditor) return '';
+        const existing = suiteEditor.mode === 'edit' ? getSuiteById(suiteEditor.id) : null;
+        const isEdit = Boolean(existing);
+        const title = isEdit ? 'Редактировать тест-сьют' : 'Создать тест-сьют';
+        return `
+          <div class="modal-head">
+            <div class="modal-heading">
+              <div class="modal-kicker">Тест-сьют</div>
+              <h2 id="suiteEditorTitle">${title}</h2>
+            </div>
+            <button class="modal-close" type="button" data-action="close-suite-editor" aria-label="Закрыть">
+              ${icon('x')}
+            </button>
+          </div>
+          <form id="suiteForm" novalidate>
+            <div class="modal-scroll modal-scroll--entity">
+              <div class="form-error" id="suiteFormError" role="alert" hidden></div>
+              <label class="field" for="suiteName">
+                <span class="field-label">Название</span>
+                <input id="suiteName" type="text" maxlength="200" autocomplete="off" placeholder="Например, Регресс магазина" value="${escapeHtml(existing ? existing.name : '')}">
+              </label>
+              <label class="field" for="suiteDescription">
+                <span class="field-label">Описание</span>
+                <textarea id="suiteDescription" rows="3" placeholder="Что проверяет тест-сьют и когда его запускать…">${escapeHtml(existing ? existing.description : '')}</textarea>
+              </label>
+              <div class="entity-picker-block">
+                <div class="entity-picker-head">
+                  <div>
+                    <span class="field-label">Тест-кейсы</span>
+                    <p class="field-hint">Выберите один или несколько существующих тест-кейсов. Один тест-кейс может входить в разные тест-сьюты.</p>
+                  </div>
+                  <button class="btn btn-secondary" type="button" data-action="suite-pick-cases">
+                    ${icon('search')}Выбрать тест-кейсы
+                  </button>
+                </div>
+                <div id="suiteCasesSummary">${caseSelectionSummaryHtml(suiteEditor.selectedCaseIds)}</div>
+              </div>
+            </div>
+            <div class="modal-foot">
+              <button class="btn btn-secondary" type="button" data-action="close-suite-editor">Отмена</button>
+              <button class="btn btn-primary" type="submit">${icon('check')}${isEdit ? 'Сохранить тест-сьют' : 'Создать тест-сьют'}</button>
+            </div>
+          </form>`;
+      }
+
+      function syncSuiteEditorFromForm() {
+        if (!suiteEditor) return;
+        const form = $('#suiteForm');
+        if (!form) return;
+        const name = form.querySelector('#suiteName');
+        const description = form.querySelector('#suiteDescription');
+        if (name) suiteEditor.name = name.value;
+        if (description) suiteEditor.description = description.value;
+      }
+
+      function updateSuiteEditorSummary() {
+        if (!suiteEditor) return;
+        const target = $('#suiteCasesSummary');
+        if (target) target.innerHTML = caseSelectionSummaryHtml(suiteEditor.selectedCaseIds);
+      }
+
+      function handleSaveSuite() {
+        if (!suiteEditor) return;
+        syncSuiteEditorFromForm();
+        clearFormError('suiteFormError');
+        const name = String(suiteEditor.name || '').trim();
+        const description = String(suiteEditor.description || '').trim();
+        const nameField = $('#suiteName');
+        if (!name) {
+          showFormError('suiteFormError', 'Укажите название тест-сьюта.', nameField);
+          return;
+        }
+        if (name.length > 200) {
+          showFormError('suiteFormError', 'Название тест-сьюта длиннее 200 символов.', nameField);
+          return;
+        }
+        const seen = new Set();
+        const caseIds = suiteEditor.selectedCaseIds.map((caseId) => getCaseById(caseId)).filter((item) => {
+          if (!item || seen.has(item.id)) return false;
+          seen.add(item.id);
+          return true;
+        }).map((item) => item.id);
+        const timestamp = nowIso();
+        const wasEdit = suiteEditor.mode === 'edit';
+        let suite;
+        if (wasEdit) {
+          suite = getSuiteById(suiteEditor.id);
+          if (!suite) {
+            showFormError('suiteFormError', 'Тест-сьют не найден. Возможно, он был удалён.', null);
+            return;
+          }
+          suite.name = name;
+          suite.description = description;
+          suite.caseIds = caseIds;
+          suite.updatedAt = timestamp;
+        } else {
+          suite = {
+            id: uid('suite'),
+            name,
+            description,
+            caseIds,
+            createdAt: timestamp,
+            updatedAt: timestamp
+          };
+          state.suites.push(suite);
+        }
+        saveNow();
+        closeModalById('suite-editor');
+        ui.selectedSuiteId = suite.id;
+        navigate('suites');
+        toast(`Тест-сьют «${suite.name}» ${wasEdit ? 'сохранён' : 'создан'}.`, 'success');
+      }
+
+      function requestDeleteSuite(suiteId) {
+        const suite = getSuiteById(suiteId);
+        if (!suite) return;
+        openConfirm({
+          title: 'Удалить тест-сьют?',
+          message: `Тест-сьют «${truncate(suite.name, 75)}» будет удалён. Тест-кейсы и тест-раны сохранятся, но связь с тест-сьютом исчезнет. Это действие нельзя отменить.`,
+          confirmLabel: 'Удалить тест-сьют',
+          danger: true,
+          onConfirm: () => {
+            state.suites = state.suites.filter((item) => item.id !== suite.id);
+            state.testRuns.forEach((run) => {
+              run.suiteIds = run.suiteIds.filter((id) => id !== suite.id);
+            });
+            if (ui.selectedSuiteId === suite.id) ui.selectedSuiteId = null;
+            saveNow();
+            renderActiveView();
+            toast(`Тест-сьют «${suite.name}» удалён.`, 'success');
+          }
+        });
+      }
+
+      function openCasePicker({ title = 'Выбрать тест-кейсы', selectedIds = [], onApply = null }) {
+        const selected = new Set();
+        (selectedIds || []).forEach((caseId) => {
+          const item = getCaseById(caseId);
+          if (item) selected.add(item.id);
+        });
+        pickerState = {
+          type: 'cases',
+          title,
+          selected,
+          query: '',
+          status: 'all',
+          tag: 'all',
+          onApply
+        };
+        const tags = Array.from(new Set(state.cases.flatMap((item) => item.tags))).sort((a, b) => a.localeCompare(b, 'ru'));
+        const statusOptions = ['all', ...STATUSES].map((status) => (
+          `<option value="${status}">${status === 'all' ? 'Все статусы' : status}</option>`
+        )).join('');
+        const tagOptions = ['<option value="all">Все теги</option>', ...tags.map((tag) => `<option value="${escapeHtml(tag)}">${escapeHtml(tag)}</option>`)].join('');
+        openModal({
+          id: 'picker',
+          className: 'modal--picker',
+          labelledBy: 'pickerTitle',
+          html: `
+            <div class="modal-head">
+              <div class="modal-heading">
+                <div class="modal-kicker">Тест-кейсы</div>
+                <h2 id="pickerTitle">${escapeHtml(pickerState.title)}</h2>
+              </div>
+              <button class="modal-close" type="button" data-action="picker-cancel" aria-label="Закрыть">
+                ${icon('x')}
+              </button>
+            </div>
+            <div class="modal-scroll">
+              <div class="picker-toolbar">
+                <div class="search-field">
+                  <label class="sr-only" for="pickerSearch">Поиск тест-кейсов</label>
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                  <input id="pickerSearch" type="search" placeholder="Поиск по ID или названию" autocomplete="off">
+                </div>
+                <label class="filter-field" for="pickerStatus">
+                  <span>Статус</span>
+                  <select id="pickerStatus">${statusOptions}</select>
+                </label>
+                <label class="filter-field" for="pickerTag">
+                  <span>Тег / модуль</span>
+                  <select id="pickerTag">${tagOptions}</select>
+                </label>
+              </div>
+              <div class="picker-meta" id="pickerMeta"></div>
+              <div class="picker-list" id="pickerList"></div>
+            </div>
+            <div class="modal-foot picker-foot">
+              <span class="picker-selected" id="pickerSelectedCount"></span>
+              <div class="modal-foot-actions">
+                <button class="btn btn-secondary" type="button" data-action="picker-cancel">Отмена</button>
+                <button class="btn btn-primary" type="button" data-action="picker-apply">
+                  ${icon('check')}Применить
+                </button>
+              </div>
+            </div>`,
+          onClose: () => { pickerState = null; }
+        });
+        renderPickerList();
+      }
+
+      function renderPickerList() {
+        if (!pickerState) return;
+        if (pickerState.type === 'cases') renderCasePickerList();
+        else if (pickerState.type === 'runs') renderRunPickerList();
+      }
+
+      function renderCasePickerList() {
+        if (!pickerState || pickerState.type !== 'cases') return;
+        const list = $('#pickerList');
+        const meta = $('#pickerMeta');
+        if (!list) return;
+        const query = pickerState.query.trim().toLowerCase();
+        const filtered = state.cases.filter((item) => {
+          if (pickerState.status !== 'all' && item.status !== pickerState.status) return false;
+          if (pickerState.tag !== 'all' && !item.tags.includes(pickerState.tag)) return false;
+          if (query && !`${item.id} ${item.title}`.toLowerCase().includes(query)) return false;
+          return true;
+        }).slice().sort(sortById);
+        if (meta) {
+          if (!state.cases.length) meta.textContent = 'В библиотеке нет тест-кейсов.';
+          else if (!filtered.length) meta.textContent = `По фильтрам ничего не найдено. Всего тест-кейсов: ${state.cases.length}.`;
+          else meta.textContent = `Показано: ${filtered.length} из ${state.cases.length}`;
+        }
+        if (!state.cases.length) {
+          list.innerHTML = '<div class="picker-empty">Сначала создайте тест-кейсы в библиотеке — затем вернитесь к выбору.</div>';
+        } else if (!filtered.length) {
+          list.innerHTML = '<div class="picker-empty">По текущим фильтрам тест-кейсы не найдены. Измените поиск или сбросьте фильтры.</div>';
+        } else {
+          list.innerHTML = filtered.map((item) => `
+            <label class="picker-item">
+              <input type="checkbox" data-picker-case="${escapeHtml(item.id)}" ${pickerState.selected.has(item.id) ? 'checked' : ''}>
+              <span class="picker-item-main">
+                <span class="picker-item-title"><strong>${escapeHtml(item.id)}</strong> ${escapeHtml(item.title)}</span>
+                <span class="picker-item-meta">
+                  <span class="status-pill ${statusClass(item.status)}">${escapeHtml(item.status)}</span>
+                  <span class="priority" data-priority="${escapeHtml(item.priority)}">${escapeHtml(item.priority)}</span>
+                  ${item.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}
+                  <span class="picker-item-steps">${item.steps.length} ${stepWord(item.steps.length)}</span>
+                </span>
+              </span>
+            </label>`).join('');
+        }
+        updatePickerSelectedCount();
+      }
+
+      function updatePickerSelectedCount() {
+        const target = $('#pickerSelectedCount');
+        if (!target || !pickerState) return;
+        target.innerHTML = `Выбрано: <strong>${pickerState.selected.size}</strong>`;
+      }
+
+      function applyPickerSelection() {
+        if (!pickerState) return;
+        const current = pickerState;
+        const selectedIds = Array.from(current.selected);
+        closeModalById('picker');
+        if (typeof current.onApply === 'function') current.onApply(selectedIds);
+      }
+
+      function closePicker() {
+        closeModalById('picker');
+      }
+
+      function openMoreMenu() {
+        const views = [
+          ['dashboard', 'dashboard', 'Сводка'],
+          ['cases', 'cases', 'Кейсы'],
+          ['suites', 'suite', 'Тест-сьюты'],
+          ['runs', 'run', 'Тест-раны'],
+          ['plans', 'plan', 'Тест-планы'],
+          ['run', 'run', 'Прогон'],
+          ['auto', 'auto', 'Автотесты']
+        ];
+        openModal({
+          id: 'mobile-more',
+          className: 'modal--narrow',
+          labelledBy: 'mobileMoreTitle',
+          html: `
+            <div class="modal-head">
+              <div class="modal-heading">
+                <div class="modal-kicker">Навигация</div>
+                <h2 id="mobileMoreTitle">Все разделы</h2>
+              </div>
+              <button class="modal-close" type="button" data-action="close-more-menu" aria-label="Закрыть">
+                ${icon('x')}
+              </button>
+            </div>
+            <div class="modal-scroll modal-scroll--more">
+              <nav class="mobile-more-list" aria-label="Все разделы">
+                ${views.map(([view, iconName, label]) => `
+                  <button class="mobile-more-item${ui.tab === view ? ' is-active' : ''}" type="button" data-nav="${view}">
+                    ${icon(iconName)}<span>${label}</span>
+                  </button>`).join('')}
+              </nav>
+            </div>
+            <div class="modal-foot">
+              <button class="btn btn-secondary" type="button" data-action="close-more-menu">Закрыть</button>
+            </div>`
+        });
+      }
+
+      function openCreateMenu() {
+        openModal({
+          id: 'create-menu',
+          className: 'modal--narrow',
+          labelledBy: 'createMenuTitle',
+          html: `
+            <div class="modal-head">
+              <div class="modal-heading">
+                <div class="modal-kicker">Быстрое создание</div>
+                <h2 id="createMenuTitle">Что создать?</h2>
+              </div>
+              <button class="modal-close" type="button" data-action="close-create-menu" aria-label="Закрыть">
+                ${icon('x')}
+              </button>
+            </div>
+            <div class="create-menu">
+              <button class="create-option" type="button" data-action="new-suite">
+                <span class="create-option-icon">${icon('suite')}</span>
+                <span class="create-option-text">
+                  <strong>Создать тест-сьют</strong>
+                  <small>Набор тест-кейсов для повторных проверок</small>
+                </span>
+              </button>
+              <button class="create-option" type="button" data-action="new-run">
+                <span class="create-option-icon">${icon('run')}</span>
+                <span class="create-option-text">
+                  <strong>Создать тест-ран</strong>
+                  <small>Прогон по выбранным тест-сьютам</small>
+                </span>
+              </button>
+              <button class="create-option" type="button" data-action="new-plan">
+                <span class="create-option-icon">${icon('plan')}</span>
+                <span class="create-option-text">
+                  <strong>Создать тест-план</strong>
+                  <small>Несколько тест-ранов в одном плане</small>
+                </span>
+              </button>
+            </div>
+            <div class="modal-foot">
+              <button class="btn btn-secondary" type="button" data-action="close-create-menu">Закрыть</button>
+            </div>`
+        });
+      }
+
+      function runSuiteNames(run) {
+        return run.suiteIds.map((suiteId) => getSuiteById(suiteId)).filter(Boolean).map((suite) => suite.name);
+      }
+
+      function runSuitesInlineHtml(run) {
+        const names = runSuiteNames(run);
+        if (!names.length) return '';
+        return `<span class="entity-meta-item">${icon('suite', 'icon icon--sm')}Тест-сьюты: ${escapeHtml(names.join(', '))}</span>`;
+      }
+
+      function openTestSuite(suiteId) {
+        const suite = getSuiteById(suiteId);
+        if (!suite) {
+          toast('Тест-сьют не найден: возможно, он был удалён.', 'error');
+          return;
+        }
+        ui.selectedSuiteId = suite.id;
+        navigate('suites');
+      }
+
+      function backToSuites() {
+        ui.selectedSuiteId = null;
+        navigate('suites');
+      }
+
+      function renderRunsView() {
+        const root = $('#runsContent');
+        if (!root) return;
+        const run = ui.selectedRunId ? getRunById(ui.selectedRunId) : null;
+        if (ui.selectedRunId && !run) ui.selectedRunId = null;
+        const toolbar = $('#runsToolbar');
+        if (toolbar) toolbar.hidden = Boolean(run);
+        if (run) renderRunDetail(root, run);
+        else renderRunsList(root);
+      }
+
+      function renderRunsList(root) {
+        if (!state.testRuns.length) {
+          root.innerHTML = emptyStateHtml({
+            iconName: 'run',
+            title: 'Тест-ранов пока нет',
+            text: state.suites.length
+              ? 'Создайте тест-ран на основе одного или нескольких тест-сьютов — тест-кейсы подтянутся автоматически.'
+              : 'Сначала соберите тест-сьюты из тест-кейсов — затем создайте первый тест-ран.',
+            actions: `<button class="btn btn-primary" type="button" data-action="new-run">${icon('plus')}Создать тест-ран</button>
+              <button class="btn btn-secondary" type="button" data-action="new-suite">${icon('suite')}Создать тест-сьют</button>`
+          });
+          return;
+        }
+        const filtered = state.testRuns.filter(runMatchesListFilter);
+        if (!filtered.length) {
+          root.innerHTML = emptyStateHtml({
+            iconName: 'search',
+            title: 'Ничего не найдено',
+            text: 'Измените поисковый запрос или фильтр статуса тест-ранов.',
+            compact: true,
+            actions: `<button class="btn btn-secondary" type="button" data-action="reset-run-filter">Сбросить фильтры</button>`
+          });
+          return;
+        }
+        root.innerHTML = `<div class="entity-list">${filtered.map(runCardHtml).join('')}</div>`;
+      }
+
+      function runCardHtml(run) {
+        const counts = getRunCounts(run);
+        const description = run.description.trim();
+        const active = state.activeRunId === run.id;
+        const casesCount = counts.total;
+        return `
+          <article class="entity-card" data-entity="run" data-id="${escapeHtml(run.id)}">
+            <div class="entity-card-main">
+              <div class="entity-card-top">
+                <span class="entity-kicker">Тест-ран</span>
+                ${active ? activeBadgeHtml() : ''}
+                <span class="entity-card-count">${casesCount} ${caseWord(casesCount)}</span>
+              </div>
+              <h2 class="entity-card-title">${escapeHtml(run.name)}</h2>
+              <p class="entity-card-desc${description ? '' : ' is-empty'}">${escapeHtml(description || 'Без описания.')}</p>
+              <div class="entity-card-meta">
+                <span class="entity-meta-item">${icon('cases', 'icon icon--sm')}${casesCount} ${caseWord(casesCount)}</span>
+                ${runSuitesInlineHtml(run)}
+                <span class="entity-meta-item">${icon('edit', 'icon icon--sm')}Обновлён ${escapeHtml(formatDateTime(run.updatedAt))}</span>
+              </div>
+              ${progressSummaryHtml(counts)}
+            </div>
+            <div class="entity-card-actions">
+              <button class="btn btn-secondary" type="button" data-action="edit-run" data-id="${escapeHtml(run.id)}">
+                ${icon('edit')}<span>Изменить</span>
+              </button>
+              <button class="btn btn-primary" type="button" data-action="open-run" data-id="${escapeHtml(run.id)}">
+                ${icon('chevron-right')}<span>Открыть</span>
+              </button>
+            </div>
+          </article>`;
+      }
+
+      function openTestRun(runId, planId = null) {
+        const run = getRunById(runId);
+        if (!run) {
+          toast('Тест-ран не найден: возможно, он был удалён.', 'error');
+          return;
+        }
+        ui.selectedRunId = run.id;
+        const plan = planId ? getPlanById(planId) : null;
+        ui.runBackPlanId = plan ? plan.id : null;
+        setActiveRun(run.id);
+        navigate('runs');
+      }
+
+      function backToRuns() {
+        ui.selectedRunId = null;
+        ui.runBackPlanId = null;
+        navigate('runs');
+      }
+
+      function backToPlan() {
+        if (ui.runBackPlanId && getPlanById(ui.runBackPlanId)) {
+          openTestPlan(ui.runBackPlanId);
+          return;
+        }
+        backToRuns();
+      }
+
+      function runCaseRowHtml(run, caseId) {
+        const item = getRunCaseItem(run, caseId);
+        if (!item) return '';
+        const done = getDoneSteps(item);
+        return `
+          <button class="run-row entity-run-case" type="button" data-action="open-test-run-case" data-run-id="${escapeHtml(run.id)}" data-id="${escapeHtml(item.id)}">
+            <span class="status-pill ${statusClass(item.status)}">${escapeHtml(item.status)}</span>
+            <span class="run-row-main">
+              <span class="run-row-top">
+                <span class="run-row-id">${escapeHtml(item.id)}</span>
+                <span class="run-row-title">${escapeHtml(item.title)}</span>
+              </span>
+              ${item.tags.length ? `<span class="run-row-tags">${item.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}</span>` : ''}
+            </span>
+            <span class="run-row-progress">${done}/${item.steps.length} ${stepWord(item.steps.length)}</span>
+            <span class="run-row-action">
+              ${icon('chevron-right')}<span class="run-row-action-text">Открыть</span>
+            </span>
+          </button>`;
+      }
+
+      function renderRunDetail(root, run) {
+        if (ui.runBackPlanId && !getPlanById(ui.runBackPlanId)) ui.runBackPlanId = null;
+        const counts = getRunCounts(run);
+        const cases = getRunCases(run);
+        const description = run.description.trim();
+        const active = state.activeRunId === run.id;
+        const back = ui.runBackPlanId
+          ? `<button class="btn btn-ghost back-link" type="button" data-action="back-to-plan">${icon('arrow-left')}К тест-плану</button>`
+          : `<button class="btn btn-ghost back-link" type="button" data-action="back-runs">${icon('arrow-left')}Все тест-раны</button>`;
+        const emptyBlock = emptyStateHtml({
+          iconName: 'cases',
+          title: 'В тест-ране пока нет тест-кейсов',
+          text: 'Добавьте тест-кейсы вручную или обновите состав из выбранных тест-сьютов.',
+          compact: true,
+          actions: `<button class="btn btn-primary" type="button" data-action="run-edit-cases">${icon('plus')}Добавить тест-кейсы</button>`
+        });
+        root.innerHTML = `
+          <div class="detail-topline">${back}</div>
+          <section class="panel entity-hero">
+            <div class="entity-hero-main">
+              <div class="eyebrow">Тест-ран</div>
+              <div class="entity-title-row">
+                <h2 class="entity-title">${escapeHtml(run.name)}</h2>
+                ${active ? activeBadgeHtml() : ''}
+              </div>
+              <p class="entity-description${description ? '' : ' is-empty'}">${escapeHtml(description || 'Без описания.')}</p>
+              <div class="entity-meta-row">
+                <span class="entity-meta-item">${icon('cases')}${cases.length} ${caseWord(cases.length)}</span>
+                ${runSuitesInlineHtml(run)}
+                <span class="entity-meta-item">${icon('edit')}Обновлён ${escapeHtml(formatDateTime(run.updatedAt))}</span>
+              </div>
+            </div>
+            <div class="entity-hero-actions">
+              <button class="btn btn-secondary" type="button" data-action="edit-run" data-id="${escapeHtml(run.id)}">
+                ${icon('edit')}Изменить
+              </button>
+              <button class="btn btn-secondary" type="button" data-action="run-edit-cases" data-id="${escapeHtml(run.id)}">
+                ${icon('cases')}Состав
+              </button>
+              <button class="btn btn-secondary" type="button" data-action="run-refresh-suites" data-id="${escapeHtml(run.id)}" ${run.suiteIds.length ? '' : 'disabled'}>
+                ${icon('suite')}Обновить из сьютов
+              </button>
+              <button class="btn btn-secondary" type="button" data-action="run-restart" data-id="${escapeHtml(run.id)}">
+                ${icon('run')}Перезапустить
+              </button>
+              <button class="btn btn-danger" type="button" data-action="delete-run" data-id="${escapeHtml(run.id)}">
+                ${icon('trash')}Удалить
+              </button>
+            </div>
+          </section>
+          <section class="panel run-overview">
+            <div class="run-overview-head">
+              <div>
+                <div class="eyebrow">Сводка тест-рана</div>
+                <h2 class="run-overview-title">${counts.executed ? (counts.Failed + counts.Blocked ? 'Есть проблемные кейсы' : counts.Untested ? 'Тест-ран в работе' : 'Все кейсы пройдены') : 'Тест-ран ещё не начат'}</h2>
+                <p class="run-overview-sub">Выполнено ${counts.executed} из ${counts.total} · прохождение ${counts.passPercent}%</p>
+              </div>
+              <div class="run-export-actions">
+                <button class="btn btn-secondary" type="button" data-action="export-test-run-json">
+                  ${icon('download')}JSON
+                </button>
+                <button class="btn btn-secondary" type="button" data-action="export-test-run-text">
+                  ${icon('file')}Текстовый отчёт
+                </button>
+              </div>
+            </div>
+            ${progressSummaryHtml(counts)}
+          </section>
+          <div class="entity-section-head">
+            <div>
+              <h2>Тест-кейсы в тест-ране</h2>
+              <p>Каждый тест-кейс выполняется в рамках этого тест-рана; результаты не меняют другие тест-раны.</p>
+            </div>
+            <span class="entity-card-count">${cases.length} ${caseWord(cases.length)}</span>
+          </div>
+          ${cases.length
+            ? `<div class="entity-case-list">${run.caseIds.map((caseId) => runCaseRowHtml(run, caseId)).join('')}</div>`
+            : emptyBlock}`;
+      }
+
+      function openRunEditor(runId = null) {
+        const existing = runId ? getRunById(runId) : null;
+        if (runId && !existing) {
+          toast('Тест-ран не найден: возможно, он был удалён.', 'error');
+          return;
+        }
+        runEditor = {
+          mode: existing ? 'edit' : 'create',
+          id: existing ? existing.id : null,
+          selectedSuiteIds: existing ? existing.suiteIds.slice() : []
+        };
+        openModal({
+          id: 'run-editor',
+          className: 'modal--entity',
+          html: runEditorHtml(),
+          labelledBy: 'runEditorTitle',
+          onClose: () => { runEditor = null; }
+        });
+      }
+
+      function runEditorHtml() {
+        if (!runEditor) return '';
+        const existing = runEditor.mode === 'edit' ? getRunById(runEditor.id) : null;
+        const isEdit = Boolean(existing);
+        const selectedSuiteIds = new Set(runEditor.selectedSuiteIds || []);
+        const suitesHtml = state.suites.length
+          ? state.suites.map((suite) => `
+              <label class="check-row suite-check-row">
+                <input type="checkbox" data-run-suite="${escapeHtml(suite.id)}" ${selectedSuiteIds.has(suite.id) ? 'checked' : ''}>
+                <span>
+                  <strong>${escapeHtml(suite.name)}</strong>
+                  <span class="check-row-sub">${suite.caseIds.length} ${caseWord(suite.caseIds.length)}</span>
+                </span>
+              </label>`).join('')
+          : '<div class="note-box">Тест-сьютов пока нет. Тест-ран можно создать пустым и добавить тест-кейсы позже через «Состав».</div>';
+        const copyBlock = isEdit ? '' : `
+          <label class="check-row">
+            <input type="checkbox" id="runCopyResults">
+            <span>
+              <strong>Перенести текущие результаты из библиотеки тест-кейсов</strong>
+              <span class="check-row-sub">Статусы и комментарии библиотеки станут начальными результатами тест-рана.</span>
+            </span>
+          </label>`;
+        const note = isEdit
+          ? '<p class="field-hint">При изменении набора тест-сьютов состав тест-кейсов не пересчитывается. Новые кейсы из тест-сьютов можно подтянуть кнопкой «Обновить из сьютов» в тест-ране.</p>'
+          : '<p class="field-hint">Тест-кейсы из выбранных тест-сьютов автоматически попадут в новый тест-ран.</p>';
+        return `
+          <div class="modal-head">
+            <div class="modal-heading">
+              <div class="modal-kicker">Тест-ран</div>
+              <h2 id="runEditorTitle">${isEdit ? 'Редактировать тест-ран' : 'Создать тест-ран'}</h2>
+            </div>
+            <button class="modal-close" type="button" data-action="close-run-editor" aria-label="Закрыть">
+              ${icon('x')}
+            </button>
+          </div>
+          <form id="runForm" novalidate>
+            <div class="modal-scroll modal-scroll--entity">
+              <div class="form-error" id="runFormError" role="alert" hidden></div>
+              <label class="field" for="runName">
+                <span class="field-label">Название</span>
+                <input id="runName" type="text" maxlength="200" autocomplete="off" placeholder="Например, Приёмочный прогон" value="${escapeHtml(existing ? existing.name : '')}">
+              </label>
+              <label class="field" for="runDescription">
+                <span class="field-label">Описание</span>
+                <textarea id="runDescription" rows="3" placeholder="Что проверяет тест-ран и в каких условиях…">${escapeHtml(existing ? existing.description : '')}</textarea>
+              </label>
+              <div class="entity-picker-block">
+                <div class="entity-picker-head">
+                  <div>
+                    <span class="field-label">Тест-сьюты</span>
+                    ${note}
+                  </div>
+                </div>
+                <div class="suite-check-list">${suitesHtml}</div>
+              </div>
+              ${copyBlock}
+            </div>
+            <div class="modal-foot">
+              <button class="btn btn-secondary" type="button" data-action="close-run-editor">Отмена</button>
+              <button class="btn btn-primary" type="submit">${icon('check')}${isEdit ? 'Сохранить тест-ран' : 'Создать тест-ран'}</button>
+            </div>
+          </form>`;
+      }
+
+      function syncRunEditorFromForm() {
+        if (!runEditor) return;
+        const form = $('#runForm');
+        if (!form) return;
+        const name = form.querySelector('#runName');
+        const description = form.querySelector('#runDescription');
+        if (name) runEditor.name = name.value;
+        if (description) runEditor.description = description.value;
+        const checked = $$('[data-run-suite]', form).filter((input) => input.checked).map((input) => input.dataset.runSuite);
+        runEditor.selectedSuiteIds = checked;
+      }
+
+      function handleSaveRun() {
+        if (!runEditor) return;
+        syncRunEditorFromForm();
+        clearFormError('runFormError');
+        const name = String(runEditor.name || '').trim();
+        const description = String(runEditor.description || '').trim();
+        const nameField = $('#runName');
+        if (!name) {
+          showFormError('runFormError', 'Укажите название тест-рана.', nameField);
+          return;
+        }
+        if (name.length > 200) {
+          showFormError('runFormError', 'Название тест-рана длиннее 200 символов.', nameField);
+          return;
+        }
+        const suiteIds = [];
+        const seenSuites = new Set();
+        (runEditor.selectedSuiteIds || []).forEach((suiteId) => {
+          const suite = getSuiteById(suiteId);
+          if (!suite || seenSuites.has(suite.id)) return;
+          seenSuites.add(suite.id);
+          suiteIds.push(suite.id);
+        });
+        const timestamp = nowIso();
+        const wasEdit = runEditor.mode === 'edit';
+        const backPlanId = ui.runBackPlanId;
+        let run;
+        if (wasEdit) {
+          run = getRunById(runEditor.id);
+          if (!run) {
+            showFormError('runFormError', 'Тест-ран не найден. Возможно, он был удалён.', null);
+            return;
+          }
+          run.name = name;
+          run.description = description;
+          run.suiteIds = suiteIds;
+          run.updatedAt = timestamp;
+          run.caseIds.forEach((caseId) => ensureRunResult(run, caseId));
+        } else {
+          const copyResultsInput = $('#runCopyResults');
+          const copyResults = Boolean(copyResultsInput && copyResultsInput.checked);
+          const caseIds = [];
+          const seenCases = new Set();
+          suiteIds.forEach((suiteId) => {
+            const suite = getSuiteById(suiteId);
+            if (!suite) return;
+            suite.caseIds.forEach((caseId) => {
+              const caseItem = getCaseById(caseId);
+              if (!caseItem || seenCases.has(caseItem.id)) return;
+              seenCases.add(caseItem.id);
+              caseIds.push(caseItem.id);
+            });
+          });
+          const results = {};
+          caseIds.forEach((caseId) => {
+            const caseItem = getCaseById(caseId);
+            if (!caseItem) return;
+            results[caseId] = copyResults ? copyResultFromCase(caseItem) : emptyResult();
+          });
+          run = {
+            id: uid('run'),
+            name,
+            description,
+            suiteIds,
+            caseIds,
+            results,
+            createdAt: timestamp,
+            updatedAt: timestamp
+          };
+          state.testRuns.push(run);
+        }
+        saveNow();
+        closeModalById('run-editor');
+        ui.selectedRunId = run.id;
+        ui.runBackPlanId = wasEdit ? backPlanId : null;
+        setActiveRun(run.id);
+        navigate('runs');
+        toast(`Тест-ран «${run.name}» ${wasEdit ? 'сохранён' : 'создан'}: ${getRunCases(run).length} ${caseWord(getRunCases(run).length)}.`, 'success');
+      }
+
+      function requestDeleteRun(runId) {
+        const run = getRunById(runId);
+        if (!run) return;
+        const planRefs = state.testPlans.filter((plan) => plan.runIds.includes(run.id)).map((plan) => plan.name);
+        const backPlanId = ui.runBackPlanId;
+        const message = planRefs.length
+          ? `Тест-ран «${truncate(run.name, 75)}» будет удалён из тест-планов: ${planRefs.map((name) => `«${truncate(name, 40)}»`).join(', ')}. Это действие нельзя отменить.`
+          : `Тест-ран «${truncate(run.name, 75)}» будет удалён вместе с его результатами. Это действие нельзя отменить.`;
+        openConfirm({
+          title: 'Удалить тест-ран?',
+          message,
+          confirmLabel: 'Удалить тест-ран',
+          danger: true,
+          onConfirm: () => { removeRunAndReferences(run, backPlanId); }
+        });
+      }
+
+      function removeRunAndReferences(run, backPlanId = null) {
+        state.testRuns = state.testRuns.filter((item) => item.id !== run.id);
+        state.testPlans.forEach((plan) => {
+          plan.runIds = plan.runIds.filter((runId) => runId !== run.id);
+        });
+        if (state.activeRunId === run.id) state.activeRunId = null;
+        if (ui.selectedRunId === run.id) ui.selectedRunId = null;
+        ui.runBackPlanId = null;
+        saveNow();
+        if (backPlanId && getPlanById(backPlanId)) {
+          openTestPlan(backPlanId);
+        } else {
+          navigate('runs', { resetSelection: true });
+        }
+        toast(`Тест-ран «${run.name}» удалён.`, 'success');
+      }
+
+      function updateRunCaseMembership(runId, selectedIds) {
+        const run = getRunById(runId);
+        if (!run) return;
+        const selected = [];
+        const seen = new Set();
+        (selectedIds || []).forEach((caseId) => {
+          const item = getCaseById(caseId);
+          if (!item || seen.has(item.id)) return;
+          seen.add(item.id);
+          selected.push(item.id);
+        });
+        const selectedSet = new Set(selected.map((id) => id.toLowerCase()));
+        const existing = run.caseIds.filter((id) => selectedSet.has(id.toLowerCase()));
+        const additions = selected.filter((id) => !existing.some((entry) => entry.toLowerCase() === id.toLowerCase()));
+        const removed = run.caseIds.filter((id) => !selectedSet.has(id.toLowerCase()));
+        const nextCaseIds = [...existing, ...additions];
+        const nextResults = {};
+        nextCaseIds.forEach((caseId) => {
+          nextResults[caseId] = run.results[caseId] || emptyResult();
+        });
+        removed.forEach((caseId) => { delete run.results[caseId]; });
+        run.caseIds = nextCaseIds;
+        run.results = nextResults;
+        run.updatedAt = nowIso();
+        saveNow();
+        renderActiveView();
+        const parts = [];
+        if (additions.length) parts.push(`добавлено: ${additions.length}`);
+        if (removed.length) parts.push(`убрано: ${removed.length}`);
+        toast(parts.length ? `Состав тест-рана обновлён (${parts.join(', ')}).` : 'Состав тест-рана не изменился.', 'success');
+      }
+
+      function openRunCasePicker(runId) {
+        const run = getRunById(runId);
+        if (!run) return;
+        openCasePicker({
+          title: 'Состав тест-рана',
+          selectedIds: run.caseIds,
+          onApply: (selectedIds) => {
+            const selectedSet = new Set(selectedIds.map((id) => id.toLowerCase()));
+            const removed = run.caseIds.filter((id) => !selectedSet.has(id.toLowerCase()));
+            const withResults = removed.filter((caseId) => {
+              const result = run.results[caseId];
+              if (!result) return false;
+              return result.status !== 'Untested' || String(result.comment || '').trim() || Object.keys(result.stepResults || {}).length > 0 || Boolean(result.failedStepId);
+            });
+            if (withResults.length) {
+              openConfirm({
+                title: 'Убрать тест-кейсы с результатами?',
+                message: `Из тест-рана будут убраны ${withResults.length} ${caseWord(withResults.length)} с сохранёнными результатами. Их статусы и комментарии внутри тест-рана будут удалены.`,
+                confirmLabel: 'Убрать тест-кейсы',
+                danger: true,
+                onConfirm: () => { updateRunCaseMembership(run.id, selectedIds); }
+              });
+              return;
+            }
+            updateRunCaseMembership(run.id, selectedIds);
+          }
+        });
+      }
+
+      function refreshRunFromSuites(runId) {
+        const run = getRunById(runId);
+        if (!run) return;
+        if (!run.suiteIds.length) {
+          toast('У тест-рана не выбраны тест-сьюты.', 'info');
+          return;
+        }
+        const seen = new Set(run.caseIds.map((id) => id.toLowerCase()));
+        const added = [];
+        run.suiteIds.forEach((suiteId) => {
+          const suite = getSuiteById(suiteId);
+          if (!suite) return;
+          suite.caseIds.forEach((caseId) => {
+            const caseItem = getCaseById(caseId);
+            if (!caseItem || seen.has(caseItem.id.toLowerCase())) return;
+            seen.add(caseItem.id.toLowerCase());
+            run.caseIds.push(caseItem.id);
+            run.results[caseItem.id] = emptyResult();
+            added.push(caseItem.id);
+          });
+        });
+        if (!added.length) {
+          toast('Новых тест-кейсов в тест-сьютах не найдено.', 'info');
+          return;
+        }
+        run.updatedAt = nowIso();
+        saveNow();
+        renderActiveView();
+        toast(`Добавлено из тест-сьютов: ${added.length} ${caseWord(added.length)}.`, 'success');
+      }
+
+      function requestRestartRun(runId) {
+        const run = getRunById(runId);
+        if (!run) return;
+        if (!run.caseIds.length) {
+          toast('В тест-ране пока нет тест-кейсов.', 'info');
+          return;
+        }
+        openConfirm({
+          title: 'Перезапустить тест-ран?',
+          message: 'Все тест-кейсы в тест-ране получат статус Untested. Определения тест-кейсов и другие тест-раны не изменятся.',
+          bodyHtml: `
+            <label class="check-row">
+              <input type="checkbox" data-confirm-checkbox checked>
+              <span>Очистить комментарии, отметки шагов и выбранный проблемный шаг</span>
+            </label>`,
+          confirmLabel: 'Перезапустить',
+          danger: true,
+          onConfirm: ({ checked }) => {
+            const clear = Boolean(checked);
+            const timestamp = nowIso();
+            run.caseIds.forEach((caseId) => {
+              const result = ensureRunResult(run, caseId);
+              if (!result) return;
+              result.status = 'Untested';
+              if (clear) {
+                result.comment = '';
+                result.stepResults = {};
+                result.failedStepId = null;
+                result.source = null;
+              }
+              result.updatedAt = timestamp;
+            });
+            run.updatedAt = timestamp;
+            saveNow();
+            renderActiveView();
+            toast(clear ? 'Тест-ран перезапущен, результаты очищены.' : 'Тест-ран перезапущен; комментарии и отметки шагов сохранены.', 'success');
+          }
+        });
+      }
+
+      function openRunPicker({ title = 'Выбрать тест-раны', selectedIds = [], onApply = null }) {
+        const selected = new Set();
+        (selectedIds || []).forEach((runId) => {
+          const run = getRunById(runId);
+          if (run) selected.add(run.id);
+        });
+        pickerState = {
+          type: 'runs',
+          title,
+          selected,
+          query: '',
+          onApply
+        };
+        openModal({
+          id: 'picker',
+          className: 'modal--picker',
+          labelledBy: 'pickerTitle',
+          html: `
+            <div class="modal-head">
+              <div class="modal-heading">
+                <div class="modal-kicker">Тест-раны</div>
+                <h2 id="pickerTitle">${escapeHtml(pickerState.title)}</h2>
+              </div>
+              <button class="modal-close" type="button" data-action="picker-cancel" aria-label="Закрыть">
+                ${icon('x')}
+              </button>
+            </div>
+            <div class="modal-scroll">
+              <div class="picker-toolbar">
+                <div class="search-field">
+                  <label class="sr-only" for="pickerSearch">Поиск тест-ранов</label>
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                  <input id="pickerSearch" type="search" placeholder="Поиск по названию" autocomplete="off">
+                </div>
+              </div>
+              <div class="picker-meta" id="pickerMeta"></div>
+              <div class="picker-list" id="pickerList"></div>
+            </div>
+            <div class="modal-foot picker-foot">
+              <span class="picker-selected" id="pickerSelectedCount"></span>
+              <div class="modal-foot-actions">
+                <button class="btn btn-secondary" type="button" data-action="picker-cancel">Отмена</button>
+                <button class="btn btn-primary" type="button" data-action="picker-apply">
+                  ${icon('check')}Применить
+                </button>
+              </div>
+            </div>`,
+          onClose: () => { pickerState = null; }
+        });
+        renderPickerList();
+      }
+
+      function renderRunPickerList() {
+        if (!pickerState || pickerState.type !== 'runs') return;
+        const list = $('#pickerList');
+        const meta = $('#pickerMeta');
+        if (!list) return;
+        const query = pickerState.query.trim().toLowerCase();
+        const filtered = state.testRuns.filter((run) => {
+          if (!query) return true;
+          const haystack = `${run.name} ${run.description} ${runSuiteNames(run).join(' ')}`.toLowerCase();
+          return haystack.includes(query);
+        }).slice().sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+        if (meta) {
+          if (!state.testRuns.length) meta.textContent = 'Тест-ранов пока нет.';
+          else if (!filtered.length) meta.textContent = `По фильтрам ничего не найдено. Всего тест-ранов: ${state.testRuns.length}.`;
+          else meta.textContent = `Показано: ${filtered.length} из ${state.testRuns.length}`;
+        }
+        if (!state.testRuns.length) {
+          list.innerHTML = '<div class="picker-empty">Сначала создайте тест-ран — затем вернитесь к выбору.</div>';
+        } else if (!filtered.length) {
+          list.innerHTML = '<div class="picker-empty">По текущему поиску тест-раны не найдены.</div>';
+        } else {
+          list.innerHTML = filtered.map((run) => {
+            const counts = getRunCounts(run);
+            return `
+              <label class="picker-item">
+                <input type="checkbox" data-picker-run="${escapeHtml(run.id)}" ${pickerState.selected.has(run.id) ? 'checked' : ''}>
+                <span class="picker-item-main">
+                  <span class="picker-item-title"><strong>${escapeHtml(run.name)}</strong></span>
+                  <span class="picker-item-meta">
+                    <span class="picker-item-steps">${counts.total} ${caseWord(counts.total)}</span>
+                    ${RUN_STATUS_ORDER.map((status) => `<span class="picker-status-inline" data-status="${status}">${status}: <strong>${counts[status]}</strong></span>`).join('')}
+                  </span>
+                </span>
+              </label>`;
+          }).join('');
+        }
+        updatePickerSelectedCount();
+      }
+
+      function runSelectionSummaryHtml(ids) {
+        const seen = new Set();
+        const runs = [];
+        (ids || []).forEach((runId) => {
+          const run = getRunById(runId);
+          if (!run || seen.has(run.id)) return;
+          seen.add(run.id);
+          runs.push(run);
+        });
+        if (!runs.length) {
+          return '<div class="selection-summary selection-summary--empty">Тест-раны пока не выбраны.</div>';
+        }
+        const preview = runs.slice(0, 8).map((run) => `
+          <span class="selection-chip" title="${escapeHtml(run.name)}">${escapeHtml(truncate(run.name, 30))}</span>`).join('');
+        return `<div class="selection-summary">
+          <div class="selection-summary-title">Выбрано тест-ранов: <strong>${runs.length}</strong></div>
+          <div class="selection-chips">${preview}${runs.length > 8 ? `<span class="selection-chip selection-chip--more">+ ещё ${runs.length - 8}</span>` : ''}</div>
+        </div>`;
+      }
+
+      function openTestPlan(planId) {
+        const plan = getPlanById(planId);
+        if (!plan) {
+          toast('Тест-план не найден: возможно, он был удалён.', 'error');
+          return;
+        }
+        ui.selectedPlanId = plan.id;
+        ui.runBackPlanId = null;
+        setActivePlan(plan.id);
+        navigate('plans');
+      }
+
+      function backToPlans() {
+        ui.selectedPlanId = null;
+        navigate('plans');
+      }
+
+      function renderPlansView() {
+        const root = $('#plansContent');
+        if (!root) return;
+        const plan = ui.selectedPlanId ? getPlanById(ui.selectedPlanId) : null;
+        if (ui.selectedPlanId && !plan) ui.selectedPlanId = null;
+        const toolbar = $('#plansToolbar');
+        if (toolbar) toolbar.hidden = Boolean(plan);
+        if (plan) renderPlanDetail(root, plan);
+        else renderPlansList(root);
+      }
+
+      function renderPlansList(root) {
+        if (!state.testPlans.length) {
+          root.innerHTML = emptyStateHtml({
+            iconName: 'plan',
+            title: 'Тест-планов пока нет',
+            text: state.testRuns.length
+              ? 'Соберите несколько тест-ранов в тест-план, чтобы видеть общий прогресс и сводку по всем прогонам.'
+              : 'Сначала создайте тест-раны, затем объедините их в тест-план.',
+            actions: `<button class="btn btn-primary" type="button" data-action="new-plan">${icon('plus')}Создать тест-план</button>
+              <button class="btn btn-secondary" type="button" data-action="new-run">${icon('run')}Создать тест-ран</button>`
+          });
+          return;
+        }
+        const filtered = state.testPlans.filter(planMatchesListFilter);
+        if (!filtered.length) {
+          root.innerHTML = emptyStateHtml({
+            iconName: 'search',
+            title: 'Ничего не найдено',
+            text: 'Измените поисковый запрос или фильтр статуса тест-планов.',
+            compact: true,
+            actions: `<button class="btn btn-secondary" type="button" data-action="reset-plan-filter">Сбросить фильтры</button>`
+          });
+          return;
+        }
+        root.innerHTML = `<div class="entity-list">${filtered.map(planCardHtml).join('')}</div>`;
+      }
+
+      function planCardHtml(plan) {
+        const counts = getPlanCounts(plan);
+        const description = plan.description.trim();
+        const active = state.activePlanId === plan.id;
+        const runsCount = plan.runIds.length;
+        return `
+          <article class="entity-card" data-entity="plan" data-id="${escapeHtml(plan.id)}">
+            <div class="entity-card-main">
+              <div class="entity-card-top">
+                <span class="entity-kicker">Тест-план</span>
+                ${active ? activeBadgeHtml() : ''}
+                <span class="entity-card-count">${runsCount} ${runWord(runsCount)}</span>
+              </div>
+              <h2 class="entity-card-title">${escapeHtml(plan.name)}</h2>
+              <p class="entity-card-desc${description ? '' : ' is-empty'}">${escapeHtml(description || 'Без описания.')}</p>
+              <div class="entity-card-meta">
+                <span class="entity-meta-item">${icon('run', 'icon icon--sm')}${runsCount} ${runWord(runsCount)}</span>
+                <span class="entity-meta-item">${icon('cases', 'icon icon--sm')}${counts.total} ${caseWord(counts.total)}</span>
+                <span class="entity-meta-item">${icon('edit', 'icon icon--sm')}Обновлён ${escapeHtml(formatDateTime(plan.updatedAt))}</span>
+              </div>
+              ${progressSummaryHtml(counts)}
+            </div>
+            <div class="entity-card-actions">
+              <button class="btn btn-secondary" type="button" data-action="edit-plan" data-id="${escapeHtml(plan.id)}">
+                ${icon('edit')}<span>Изменить</span>
+              </button>
+              <button class="btn btn-primary" type="button" data-action="open-plan" data-id="${escapeHtml(plan.id)}">
+                ${icon('chevron-right')}<span>Открыть</span>
+              </button>
+            </div>
+          </article>`;
+      }
+
+      function planRunCardHtml(plan, run) {
+        const counts = getRunCounts(run);
+        const description = run.description.trim();
+        return `
+          <article class="plan-run-card">
+            <div class="plan-run-head">
+              <div class="plan-run-main">
+                <div class="entity-card-top">
+                  <span class="entity-kicker">Тест-ран</span>
+                </div>
+                <h3 class="plan-run-title">${escapeHtml(run.name)}</h3>
+                <p class="entity-description${description ? '' : ' is-empty'}">${escapeHtml(description || 'Без описания.')}</p>
+                <div class="entity-card-meta">
+                  <span class="entity-meta-item">${icon('cases', 'icon icon--sm')}${counts.total} ${caseWord(counts.total)}</span>
+                  ${runSuitesInlineHtml(run)}
+                </div>
+              </div>
+              <button class="btn btn-primary" type="button" data-action="open-plan-run" data-run-id="${escapeHtml(run.id)}" data-plan-id="${escapeHtml(plan.id)}">
+                ${icon('chevron-right')}Открыть ран
+              </button>
+            </div>
+            ${progressSummaryHtml(counts)}
+          </article>`;
+      }
+
+      function renderPlanDetail(root, plan) {
+        const counts = getPlanCounts(plan);
+        const runs = plan.runIds.map((runId) => getRunById(runId)).filter(Boolean);
+        const description = plan.description.trim();
+        const active = state.activePlanId === plan.id;
+        const emptyBlock = emptyStateHtml({
+          iconName: 'run',
+          title: 'В тест-плане пока нет тест-ранов',
+          text: 'Добавьте существующие тест-раны в тест-план, чтобы видеть общую сводку и прогресс.',
+          compact: true,
+          actions: `<button class="btn btn-primary" type="button" data-action="edit-plan" data-id="${escapeHtml(plan.id)}">${icon('plus')}Добавить тест-раны</button>`
+        });
+        root.innerHTML = `
+          <div class="detail-topline">
+            <button class="btn btn-ghost back-link" type="button" data-action="back-plans">
+              ${icon('arrow-left')}Все тест-планы
+            </button>
+          </div>
+          <section class="panel entity-hero">
+            <div class="entity-hero-main">
+              <div class="eyebrow">Тест-план</div>
+              <div class="entity-title-row">
+                <h2 class="entity-title">${escapeHtml(plan.name)}</h2>
+                ${active ? activeBadgeHtml() : ''}
+              </div>
+              <p class="entity-description${description ? '' : ' is-empty'}">${escapeHtml(description || 'Без описания.')}</p>
+              <div class="entity-meta-row">
+                <span class="entity-meta-item">${icon('run')}${runs.length} ${runWord(runs.length)}</span>
+                <span class="entity-meta-item">${icon('cases')}${counts.total} ${caseWord(counts.total)}</span>
+                <span class="entity-meta-item">${icon('edit')}Обновлён ${escapeHtml(formatDateTime(plan.updatedAt))}</span>
+              </div>
+            </div>
+            <div class="entity-hero-actions">
+              <button class="btn btn-secondary" type="button" data-action="edit-plan" data-id="${escapeHtml(plan.id)}">
+                ${icon('edit')}Изменить
+              </button>
+              <button class="btn btn-danger" type="button" data-action="delete-plan" data-id="${escapeHtml(plan.id)}">
+                ${icon('trash')}Удалить
+              </button>
+            </div>
+          </section>
+          <section class="panel run-overview">
+            <div class="run-overview-head">
+              <div>
+                <div class="eyebrow">Сводка тест-плана</div>
+                <h2 class="run-overview-title">${counts.executed ? (counts.Failed + counts.Blocked ? 'Есть проблемные кейсы' : counts.Untested ? 'Тест-план в работе' : 'Все кейсы пройдены') : 'Тест-план ещё не начат'}</h2>
+                <p class="run-overview-sub">${runs.length} ${runWord(runs.length)} · ${counts.total} ${caseWord(counts.total)} · прохождение ${counts.passPercent}%</p>
+              </div>
+              <div class="run-export-actions">
+                <button class="btn btn-secondary" type="button" data-action="export-plan-json">
+                  ${icon('download')}JSON
+                </button>
+                <button class="btn btn-secondary" type="button" data-action="export-plan-text">
+                  ${icon('file')}Текстовый отчёт
+                </button>
+              </div>
+            </div>
+            ${progressSummaryHtml(counts)}
+          </section>
+          <div class="entity-section-head">
+            <div>
+              <h2>Тест-раны в тест-плане</h2>
+              <p>Сводка по тест-плану суммирует результаты всех входящих тест-ранов.</p>
+            </div>
+            <span class="entity-card-count">${runs.length} ${runWord(runs.length)}</span>
+          </div>
+          ${runs.length
+            ? `<div class="plan-run-list">${runs.map((run) => planRunCardHtml(plan, run)).join('')}</div>`
+            : emptyBlock}`;
+      }
+
+      function openPlanEditor(planId = null) {
+        const existing = planId ? getPlanById(planId) : null;
+        if (planId && !existing) {
+          toast('Тест-план не найден: возможно, он был удалён.', 'error');
+          return;
+        }
+        planEditor = {
+          mode: existing ? 'edit' : 'create',
+          id: existing ? existing.id : null,
+          selectedRunIds: existing ? existing.runIds.slice() : []
+        };
+        openModal({
+          id: 'plan-editor',
+          className: 'modal--entity',
+          html: planEditorHtml(),
+          labelledBy: 'planEditorTitle',
+          onClose: () => { planEditor = null; }
+        });
+      }
+
+      function planEditorHtml() {
+        if (!planEditor) return '';
+        const existing = planEditor.mode === 'edit' ? getPlanById(planEditor.id) : null;
+        const isEdit = Boolean(existing);
+        const title = isEdit ? 'Редактировать тест-план' : 'Создать тест-план';
+        return `
+          <div class="modal-head">
+            <div class="modal-heading">
+              <div class="modal-kicker">Тест-план</div>
+              <h2 id="planEditorTitle">${title}</h2>
+            </div>
+            <button class="modal-close" type="button" data-action="close-plan-editor" aria-label="Закрыть">
+              ${icon('x')}
+            </button>
+          </div>
+          <form id="planForm" novalidate>
+            <div class="modal-scroll modal-scroll--entity">
+              <div class="form-error" id="planFormError" role="alert" hidden></div>
+              <label class="field" for="planName">
+                <span class="field-label">Название</span>
+                <input id="planName" type="text" maxlength="200" autocomplete="off" placeholder="Например, План релиза 1.0" value="${escapeHtml(existing ? existing.name : '')}">
+              </label>
+              <label class="field" for="planDescription">
+                <span class="field-label">Описание</span>
+                <textarea id="planDescription" rows="3" placeholder="Какие тест-раны входят в план и какую цель он закрывает…">${escapeHtml(existing ? existing.description : '')}</textarea>
+              </label>
+              <div class="entity-picker-block">
+                <div class="entity-picker-head">
+                  <div>
+                    <span class="field-label">Тест-раны</span>
+                    <p class="field-hint">Выберите один или несколько существующих тест-ранов. В тест-плане можно объединять ручные и автоматизированные проверки.</p>
+                  </div>
+                  <button class="btn btn-secondary" type="button" data-action="plan-pick-runs">
+                    ${icon('search')}Выбрать тест-раны
+                  </button>
+                </div>
+                <div id="planRunsSummary">${runSelectionSummaryHtml(planEditor.selectedRunIds)}</div>
+              </div>
+            </div>
+            <div class="modal-foot">
+              <button class="btn btn-secondary" type="button" data-action="close-plan-editor">Отмена</button>
+              <button class="btn btn-primary" type="submit">${icon('check')}${isEdit ? 'Сохранить тест-план' : 'Создать тест-план'}</button>
+            </div>
+          </form>`;
+      }
+
+      function syncPlanEditorFromForm() {
+        if (!planEditor) return;
+        const form = $('#planForm');
+        if (!form) return;
+        const name = form.querySelector('#planName');
+        const description = form.querySelector('#planDescription');
+        if (name) planEditor.name = name.value;
+        if (description) planEditor.description = description.value;
+      }
+
+      function updatePlanEditorSummary() {
+        if (!planEditor) return;
+        const target = $('#planRunsSummary');
+        if (target) target.innerHTML = runSelectionSummaryHtml(planEditor.selectedRunIds);
+      }
+
+      function handleSavePlan() {
+        if (!planEditor) return;
+        syncPlanEditorFromForm();
+        clearFormError('planFormError');
+        const name = String(planEditor.name || '').trim();
+        const description = String(planEditor.description || '').trim();
+        const nameField = $('#planName');
+        if (!name) {
+          showFormError('planFormError', 'Укажите название тест-плана.', nameField);
+          return;
+        }
+        if (name.length > 200) {
+          showFormError('planFormError', 'Название тест-плана длиннее 200 символов.', nameField);
+          return;
+        }
+        const seen = new Set();
+        const runIds = planEditor.selectedRunIds.map((runId) => getRunById(runId)).filter((run) => {
+          if (!run || seen.has(run.id)) return false;
+          seen.add(run.id);
+          return true;
+        }).map((run) => run.id);
+        const timestamp = nowIso();
+        const wasEdit = planEditor.mode === 'edit';
+        let plan;
+        if (wasEdit) {
+          plan = getPlanById(planEditor.id);
+          if (!plan) {
+            showFormError('planFormError', 'Тест-план не найден. Возможно, он был удалён.', null);
+            return;
+          }
+          plan.name = name;
+          plan.description = description;
+          plan.runIds = runIds;
+          plan.updatedAt = timestamp;
+        } else {
+          plan = {
+            id: uid('plan'),
+            name,
+            description,
+            runIds,
+            createdAt: timestamp,
+            updatedAt: timestamp
+          };
+          state.testPlans.push(plan);
+        }
+        saveNow();
+        closeModalById('plan-editor');
+        ui.selectedPlanId = plan.id;
+        setActivePlan(plan.id);
+        navigate('plans');
+        toast(`Тест-план «${plan.name}» ${wasEdit ? 'сохранён' : 'создан'}.`, 'success');
+      }
+
+      function requestDeletePlan(planId) {
+        const plan = getPlanById(planId);
+        if (!plan) return;
+        openConfirm({
+          title: 'Удалить тест-план?',
+          message: `Тест-план «${truncate(plan.name, 75)}» будет удалён. Входящие тест-раны и их результаты сохранятся. Это действие нельзя отменить.`,
+          confirmLabel: 'Удалить тест-план',
+          danger: true,
+          onConfirm: () => {
+            state.testPlans = state.testPlans.filter((item) => item.id !== plan.id);
+            if (state.activePlanId === plan.id) state.activePlanId = null;
+            if (ui.selectedPlanId === plan.id) ui.selectedPlanId = null;
+            saveNow();
+            navigate('plans', { resetSelection: true });
+            toast(`Тест-план «${plan.name}» удалён.`, 'success');
+          }
+        });
+      }
+
+      function buildRunReportData(run) {
+        const counts = getRunCounts(run);
+        return {
+          id: run.id,
+          name: run.name,
+          description: run.description,
+          suite_ids: run.suiteIds.slice(),
+          suites: runSuiteNames(run),
+          summary: {
+            total: counts.total,
+            passed: counts.Passed,
+            failed: counts.Failed,
+            blocked: counts.Blocked,
+            untested: counts.Untested,
+            executed: counts.executed,
+            pass_percent: counts.passPercent,
+            executed_percent: counts.executedPercent
+          },
+          cases: run.caseIds.map((caseId) => {
+            const item = getRunCaseItem(run, caseId);
+            if (!item) return null;
+            const failedIndex = item.steps.findIndex((step) => step.id === item.failedStepId);
+            return {
+              case_id: item.id,
+              title: item.title,
+              priority: item.priority,
+              tags: item.tags.slice(),
+              status: item.status,
+              source: item.source,
+              failed_step: failedIndex >= 0 ? failedIndex + 1 : null,
+              comment: getReportComment(item) || '',
+              steps: item.steps.map((step, index) => {
+                const stepResult = item.stepResults[step.id] || {};
+                return {
+                  number: index + 1,
+                  action: step.action,
+                  expected: step.expected,
+                  done: Boolean(stepResult.done),
+                  actual: typeof stepResult.actual === 'string' ? stepResult.actual : ''
+                };
+              })
+            };
+          }).filter(Boolean)
+        };
+      }
+
+      function buildPlanReportData(plan) {
+        const counts = getPlanCounts(plan);
+        const runs = plan.runIds.map((runId) => getRunById(runId)).filter(Boolean).map(buildRunReportData);
+        return {
+          app: 'yuzhny-arsenal-qa',
+          format: 'test-plan-report-v1',
+          generated_at: new Date().toISOString(),
+          plan: {
+            id: plan.id,
+            name: plan.name,
+            description: plan.description,
+            created_at: plan.createdAt,
+            updated_at: plan.updatedAt
+          },
+          summary: {
+            runs: runs.length,
+            total: counts.total,
+            passed: counts.Passed,
+            failed: counts.Failed,
+            blocked: counts.Blocked,
+            untested: counts.Untested,
+            executed: counts.executed,
+            pass_percent: counts.passPercent,
+            executed_percent: counts.executedPercent
+          },
+          runs
+        };
+      }
+
+      function runReportText(run) {
+        const counts = getRunCounts(run);
+        const lines = [
+          `Тест-ран: ${run.name}`,
+          `ID: ${run.id}`,
+          run.description.trim() ? `Описание: ${run.description.trim()}` : 'Описание: —',
+          `Тест-сьюты: ${runSuiteNames(run).join(', ') || '—'}`,
+          `Всего проверок: ${counts.total} | Passed: ${counts.Passed} | Failed: ${counts.Failed} | Blocked: ${counts.Blocked} | Untested: ${counts.Untested}`,
+          `Выполнено: ${counts.executed} из ${counts.total} · прохождение ${counts.passPercent}%`,
+          ''
+        ];
+        run.caseIds.forEach((caseId) => {
+          const item = getRunCaseItem(run, caseId);
+          if (!item) return;
+          const failedIndex = item.steps.findIndex((step) => step.id === item.failedStepId);
+          lines.push(`${item.id} · ${item.title}`);
+          lines.push(`Статус: ${item.status}${item.source === 'auto' ? ' (автотест)' : ''}`);
+          if (failedIndex >= 0) lines.push(`Проблемный шаг: ${failedIndex + 1} — ${firstLine(item.steps[failedIndex].action)}`);
+          lines.push('Комментарий:');
+          lines.push(getReportComment(item) || '—');
+          lines.push('');
+        });
+        return lines.join('\n');
+      }
+
+      function buildPlanReportText(plan) {
+        const counts = getPlanCounts(plan);
+        const runs = plan.runIds.map((runId) => getRunById(runId)).filter(Boolean);
+        const lines = [
+          'ЮЖНЫЙ АРСЕНАЛ — ОТЧЁТ О ТЕСТ-ПЛАНЕ',
+          'QA-полигон · тест-кейсы, тест-раны и тест-планы',
+          '',
+          `Сформирован: ${formatDateTime(new Date())}`,
+          '',
+          `Тест-план: ${plan.name}`,
+          `ID: ${plan.id}`,
+          plan.description.trim() ? `Описание: ${plan.description.trim()}` : 'Описание: —',
+          '',
+          'СВОДКА ТЕСТ-ПЛАНА',
+          `Тест-ранов: ${runs.length}`,
+          `Всего проверок: ${counts.total}`,
+          `Passed: ${counts.Passed}`,
+          `Failed: ${counts.Failed}`,
+          `Blocked: ${counts.Blocked}`,
+          `Untested: ${counts.Untested}`,
+          `Выполнено: ${counts.executed} из ${counts.total}`,
+          `Прохождение (Passed / всего): ${counts.passPercent}%`,
+          ''
+        ];
+        runs.forEach((run, index) => {
+          lines.push('='.repeat(60));
+          lines.push(`ТЕСТ-РАН ${index + 1} ИЗ ${runs.length}`);
+          lines.push('');
+          lines.push(runReportText(run));
+          lines.push('');
+        });
+        lines.push('Конец отчёта.');
+        return lines.join('\n');
+      }
+
+      function exportPlanJson() {
+        const plan = getPlanById(ui.selectedPlanId);
+        if (!plan) return;
+        const filename = `yuzhny-arsenal-test-plan-${fileStamp()}.json`;
+        if (downloadFile(filename, JSON.stringify(buildPlanReportData(plan), null, 2))) {
+          toast('JSON тест-плана скачан.', 'success');
+        }
+      }
+
+      function exportPlanText() {
+        const plan = getPlanById(ui.selectedPlanId);
+        if (!plan) return;
+        const filename = `yuzhny-arsenal-test-plan-${fileStamp()}.txt`;
+        if (downloadFile(filename, buildPlanReportText(plan), 'text/plain;charset=utf-8')) {
+          toast('Текстовый отчёт тест-плана скачан.', 'success');
+        }
+      }
+
+      function exportTestRunJson(runId) {
+        const run = getRunById(runId);
+        if (!run) return;
+        const filename = `yuzhny-arsenal-test-run-${fileStamp()}.json`;
+        if (downloadFile(filename, JSON.stringify(buildRunReportData(run), null, 2))) {
+          toast('JSON тест-рана скачан.', 'success');
+        }
+      }
+
+      function exportTestRunText(runId) {
+        const run = getRunById(runId);
+        if (!run) return;
+        const filename = `yuzhny-arsenal-test-run-${fileStamp()}.txt`;
+        if (downloadFile(filename, runReportText(run), 'text/plain;charset=utf-8')) {
+          toast('Текстовый отчёт тест-рана скачан.', 'success');
+        }
       }
 
       /* ============================================================
@@ -3803,6 +6418,70 @@
         }
       }
 
+      function renameCaseReferences(oldId, newId) {
+        if (!oldId || !newId || oldId === newId) return;
+        const oldKey = oldId.toLowerCase();
+        state.suites.forEach((suite) => {
+          const seen = new Set();
+          suite.caseIds = suite.caseIds.map((caseId) => (caseId.toLowerCase() === oldKey ? newId : caseId)).filter((caseId) => {
+            const key = caseId.toLowerCase();
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          });
+        });
+        state.testRuns.forEach((run) => {
+          const seen = new Set();
+          run.caseIds = run.caseIds.map((caseId) => (caseId.toLowerCase() === oldKey ? newId : caseId)).filter((caseId) => {
+            const key = caseId.toLowerCase();
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          });
+          const nextResults = {};
+          Object.entries(run.results || {}).forEach(([entryId, result]) => {
+            const targetId = entryId.toLowerCase() === oldKey ? newId : entryId;
+            if (!nextResults[targetId]) nextResults[targetId] = result;
+          });
+          run.results = nextResults;
+          run.caseIds.forEach((caseId) => {
+            if (!run.results[caseId]) {
+              const caseItem = getCaseById(caseId);
+              if (caseItem) run.results[caseId] = emptyResult();
+            }
+          });
+        });
+      }
+
+      function pruneRunResultForCase(caseItem) {
+        if (!caseItem) return;
+        const stepIds = new Set(caseItem.steps.map((step) => step.id));
+        state.testRuns.forEach((run) => {
+          if (!run.caseIds.some((caseId) => caseId.toLowerCase() === caseItem.id.toLowerCase())) return;
+          const result = run.results ? run.results[caseItem.id] : null;
+          if (!result) return;
+          Object.keys(result.stepResults || {}).forEach((stepId) => {
+            if (!stepIds.has(stepId)) delete result.stepResults[stepId];
+          });
+          if (result.failedStepId && !stepIds.has(result.failedStepId)) result.failedStepId = null;
+        });
+      }
+
+      function removeCaseReferences(caseId) {
+        const key = String(caseId || '').toLowerCase();
+        state.suites.forEach((suite) => {
+          suite.caseIds = suite.caseIds.filter((entry) => entry.toLowerCase() !== key);
+        });
+        state.testRuns.forEach((run) => {
+          run.caseIds = run.caseIds.filter((entry) => entry.toLowerCase() !== key);
+          if (run.results) {
+            Object.keys(run.results).forEach((entry) => {
+              if (entry.toLowerCase() === key) delete run.results[entry];
+            });
+          }
+        });
+      }
+
       function handleSaveCase() {
         if (!caseEditor) return;
         syncEditorFromForm();
@@ -3821,6 +6500,7 @@
         const preconditions = data.preconditions.trim();
         const commonExpected = data.expected.trim();
         const oldCase = caseEditor.mode === 'edit' ? getCaseById(caseEditor.originalId) : null;
+        const previousId = oldCase ? oldCase.id : null;
 
         if (!id) { showEditorError('Укажите ID кейса.', idField); return; }
         if (id.length > 80) { showEditorError('ID кейса длиннее 80 символов.', idField); return; }
@@ -3905,6 +6585,8 @@
             if (!validStepIds.has(stepId)) delete oldCase.stepResults[stepId];
           });
           if (oldCase.failedStepId && !validStepIds.has(oldCase.failedStepId)) oldCase.failedStepId = null;
+          renameCaseReferences(previousId, id);
+          pruneRunResultForCase(oldCase);
           saveNow();
           closeModalById('case-editor');
           renderActiveView();
@@ -3921,10 +6603,11 @@
         }
         openConfirm({
           title: 'Удалить тест-кейс?',
-          message: `Кейс ${original.id} «${truncate(original.title, 75)}» будет удалён вместе с результатами прогона. Это действие нельзя отменить.`,
+          message: `Кейс ${original.id} «${truncate(original.title, 75)}» будет удалён вместе с результатами прогона, а также из тест-сьютов и тест-ранов. Это действие нельзя отменить.`,
           confirmLabel: 'Удалить кейс',
           danger: true,
           onConfirm: () => {
+            removeCaseReferences(original.id);
             state.cases = state.cases.filter((item) => item !== original);
             saveNow();
             closeModalById('case-editor');
@@ -3996,7 +6679,7 @@
         return `
           <div class="modal-head">
             <div class="runner-heading">
-              <div class="modal-kicker">Прогон · ${escapeHtml(item.id)}</div>
+              <div class="modal-kicker">${item._runName ? `Тест-ран «${escapeHtml(item._runName)}» · ${escapeHtml(item.id)}` : `Прогон · ${escapeHtml(item.id)}`}</div>
               <h2 id="runnerTitle">${escapeHtml(item.title)}</h2>
               <div class="runner-chips">
                 <span class="priority" data-priority="${escapeHtml(item.priority)}">${escapeHtml(item.priority)}</span>
@@ -4053,15 +6736,66 @@
           </footer>`;
       }
 
-      function openRunner(caseId) {
+      function getRunnerItem() {
+        if (!runnerCaseId) return null;
+        if (runnerRunId) {
+          const run = getRunById(runnerRunId);
+          const caseItem = getCaseById(runnerCaseId);
+          if (!run || !caseItem) return null;
+          if (!run.caseIds.some((caseId) => caseId.toLowerCase() === caseItem.id.toLowerCase())) return null;
+          ensureRunResult(run, caseItem.id);
+          return getRunCaseItem(run, caseItem.id);
+        }
+        return getCaseById(runnerCaseId);
+      }
+
+      function syncRunnerItem(item) {
+        if (!item || !item._runId) return;
+        const run = getRunById(item._runId);
+        if (!run) return;
+        const result = ensureRunResult(run, item.id);
+        if (!result) return;
+        result.status = STATUSES.includes(item.status) ? item.status : 'Untested';
+        result.comment = typeof item.comment === 'string' ? item.comment : '';
+        result.failedStepId = item.failedStepId || null;
+        result.stepResults = item.stepResults && typeof item.stepResults === 'object' ? item.stepResults : {};
+        result.source = item.source === 'manual' || item.source === 'auto' ? item.source : null;
+        result.updatedAt = item.updatedAt || nowIso();
+        run.updatedAt = result.updatedAt;
+      }
+
+      function openRunner(caseId, runId = null) {
         if (getModal('runner')) closeModalById('runner');
-        const item = getCaseById(caseId);
-        if (!item) {
+        const caseItem = getCaseById(caseId);
+        if (!caseItem) {
           toast('Тест-кейс не найден: возможно, он был удалён.', 'error');
           return;
         }
-        ensureResultShape(item);
-        runnerCaseId = item.id;
+        let run = null;
+        if (runId) {
+          run = getRunById(runId);
+          if (!run) {
+            toast('Тест-ран не найден: возможно, он был удалён.', 'error');
+            return;
+          }
+          if (!run.caseIds.some((entry) => entry.toLowerCase() === caseItem.id.toLowerCase())) {
+            toast('Этот тест-кейс не входит в выбранный тест-ран.', 'error');
+            return;
+          }
+          ensureRunResult(run, caseItem.id);
+          runnerRunId = run.id;
+        } else {
+          ensureResultShape(caseItem);
+          runnerRunId = null;
+        }
+        runnerCaseId = caseItem.id;
+        const item = getRunnerItem();
+        if (!item) {
+          toast('Не удалось открыть тест-кейс: тест-ран или тест-кейс изменился.', 'error');
+          runnerCaseId = null;
+          runnerRunId = null;
+          return;
+        }
         openModal({
           id: 'runner',
           className: 'modal--runner',
@@ -4070,6 +6804,7 @@
           onClose: () => {
             flushSave();
             runnerCaseId = null;
+            runnerRunId = null;
             renderActiveView();
           }
         });
@@ -4142,7 +6877,7 @@
       }
 
       function setRunnerStatus(status) {
-        const item = getCaseById(runnerCaseId);
+        const item = getRunnerItem();
         if (!item) return;
         const normalized = normalizeStatus(status);
         if (!normalized) return;
@@ -4151,13 +6886,14 @@
         if (normalized !== 'Failed' && normalized !== 'Blocked') item.failedStepId = null;
         if (item.failedStepId && !item.steps.some((step) => step.id === item.failedStepId)) item.failedStepId = null;
         item.updatedAt = nowIso();
+        syncRunnerItem(item);
         saveNow();
         updateRunnerStatusUI(item);
         refreshRunPreview(item);
       }
 
       async function copyRunComment() {
-        const item = getCaseById(runnerCaseId);
+        const item = getRunnerItem();
         if (!item) return;
         const text = getReportComment(item);
         if (!text.trim()) {
@@ -4246,46 +6982,146 @@
       function buildAllCasesExport() {
         return {
           app: 'yuzhny-arsenal-qa',
-          format: 'cases-full-v1',
+          format: 'cases-full-v2',
           version: APP_VERSION,
           exported_at: new Date().toISOString(),
-          cases: state.cases.map((item) => {
-            const failedIndex = item.steps.findIndex((step) => step.id === item.failedStepId);
-            return {
-              id: item.id,
-              title: item.title,
-              priority: item.priority,
-              tags: item.tags,
-              preconditions: item.preconditions,
-              steps: item.steps.map((step, index) => ({ number: index + 1, action: step.action, expected: step.expected })),
-              expected_result: item.expected,
-              result: {
-                status: item.status,
-                comment: getReportComment(item),
-                failed_step: failedIndex >= 0 ? failedIndex + 1 : null,
-                steps: item.steps.map((step, index) => {
-                  const result = item.stepResults[step.id] || {};
-                  return {
-                    number: index + 1,
-                    done: Boolean(result.done),
-                    actual: typeof result.actual === 'string' ? result.actual : ''
-                  };
-                })
-              }
-            };
-          })
+          nextCaseNumber: state.nextCaseNumber,
+          cases: state.cases,
+          suites: state.suites,
+          testRuns: state.testRuns,
+          testPlans: state.testPlans,
+          activeRunId: state.activeRunId,
+          activePlanId: state.activePlanId
         };
       }
 
       function exportAllCases() {
-        if (!state.cases.length) {
-          toast('Нет кейсов для экспорта.', 'info');
+        const hasData = state.cases.length || state.suites.length || state.testRuns.length || state.testPlans.length;
+        if (!hasData) {
+          toast('Нет данных для экспорта.', 'info');
           return;
         }
-        const filename = `yuzhny-arsenal-cases-${fileStamp()}.json`;
+        const filename = `yuzhny-arsenal-backup-${fileStamp()}.json`;
         if (downloadFile(filename, JSON.stringify(buildAllCasesExport(), null, 2))) {
-          toast(`Экспортировано ${state.cases.length} ${caseWord(state.cases.length)}.`, 'success');
+          toast(`Резервная копия скачана: ${stateCountsText(state)}.`, 'success');
         }
+      }
+
+      function stateCountsText(data) {
+        const casesCount = Array.isArray(data.cases) ? data.cases.length : 0;
+        const suitesCount = Array.isArray(data.suites) ? data.suites.length : 0;
+        const runsCount = Array.isArray(data.testRuns) ? data.testRuns.length : 0;
+        const plansCount = Array.isArray(data.testPlans) ? data.testPlans.length : 0;
+        return `${casesCount} ${caseWord(casesCount)}, ${suitesCount} ${suiteWord(suitesCount)}, ${runsCount} ${runWord(runsCount)}, ${plansCount} ${planWord(plansCount)}`;
+      }
+
+      function resetEntitySelections() {
+        ui.selectedSuiteId = null;
+        ui.selectedRunId = null;
+        ui.selectedPlanId = null;
+        ui.runBackPlanId = null;
+      }
+
+      function applyImportedState(imported) {
+        state = imported;
+        saveNow();
+        resetEntitySelections();
+        ui.importResult = null;
+        ui.importText = '';
+        if (ui.tab === 'cases') syncFilterControls();
+        renderActiveView();
+      }
+
+      function convertLegacyBackup(raw) {
+        const convertedCases = (Array.isArray(raw.cases) ? raw.cases : []).map((row) => {
+          if (!row || typeof row !== 'object') return row;
+          const steps = (Array.isArray(row.steps) ? row.steps : []).map((step) => ({
+            id: uid('st'),
+            action: typeof step.action === 'string' ? step.action : '',
+            expected: typeof step.expected === 'string' ? step.expected : ''
+          }));
+          const legacyResult = row.result && typeof row.result === 'object' && !Array.isArray(row.result) ? row.result : {};
+          const status = normalizeStatus(legacyResult.status) || 'Untested';
+          const stepResults = {};
+          (Array.isArray(legacyResult.steps) ? legacyResult.steps : []).forEach((entry) => {
+            const step = steps[Number(entry && entry.number) - 1];
+            if (!step) return;
+            stepResults[step.id] = {
+              done: Boolean(entry && entry.done),
+              actual: entry && typeof entry.actual === 'string' ? entry.actual : ''
+            };
+          });
+          const failedNumber = Number(legacyResult.failed_step);
+          const failedStep = Number.isFinite(failedNumber) && failedNumber > 0 ? steps[failedNumber - 1] : null;
+          return {
+            id: row.id,
+            title: row.title,
+            priority: row.priority,
+            tags: row.tags,
+            preconditions: row.preconditions,
+            steps,
+            expected: row.expected_result || '',
+            status,
+            comment: typeof legacyResult.comment === 'string' ? legacyResult.comment : '',
+            failedStepId: failedStep ? failedStep.id : null,
+            stepResults,
+            source: null,
+            createdAt: nowIso(),
+            updatedAt: nowIso()
+          };
+        });
+        return {
+          version: raw.version || 1,
+          nextCaseNumber: raw.nextCaseNumber,
+          cases: convertedCases,
+          suites: Array.isArray(raw.suites) ? raw.suites : [],
+          testRuns: Array.isArray(raw.testRuns) ? raw.testRuns : [],
+          testPlans: Array.isArray(raw.testPlans) ? raw.testPlans : [],
+          activeRunId: raw.activeRunId || null,
+          activePlanId: raw.activePlanId || null
+        };
+      }
+
+      function normalizeImportedTopLevel(raw) {
+        if (Array.isArray(raw)) {
+          throw new Error('Это JSON-отчёт автотестов. Для импорта результатов используйте раздел «Автотесты».');
+        }
+        if (!raw || typeof raw !== 'object') {
+          throw new Error('Некорректный JSON: ожидается объект резервной копии.');
+        }
+        const looksLegacy = raw.format === 'cases-full-v1' || (Array.isArray(raw.cases) && raw.cases.some((row) => row && typeof row === 'object' && !('stepResults' in row) && 'result' in row));
+        const source = looksLegacy ? convertLegacyBackup(raw) : raw;
+        return normalizeState(source);
+      }
+
+      async function importBackupFile(file) {
+        if (!file) return;
+        if (file.size > MAX_FILE_BYTES) {
+          toast('Файл больше 5 МБ — импорт не выполнен.', 'error');
+          return;
+        }
+        let imported;
+        try {
+          const text = await file.text();
+          if (!text.trim()) {
+            toast('Файл пуст.', 'warning');
+            return;
+          }
+          imported = normalizeImportedTopLevel(JSON.parse(text));
+        } catch (error) {
+          toast(error && error.message ? error.message : 'Не удалось прочитать JSON.', 'error');
+          return;
+        }
+        openConfirm({
+          title: 'Заменить текущие данные?',
+          message: `В файле: ${stateCountsText(imported)}. Текущие тест-кейсы, тест-сьюты, тест-раны, тест-планы и результаты будут заменены.`,
+          confirmLabel: 'Импортировать',
+          danger: true,
+          onConfirm: () => {
+            applyImportedState(imported);
+            toast(`Данные импортированы: ${stateCountsText(state)}.`, 'success');
+          }
+        });
       }
 
       /* ============================================================
@@ -4326,6 +7162,51 @@
           });
         });
         return { records, skipped };
+      }
+
+      function renderAutoTargetInfo() {
+        const root = $('#autoTargetInfo');
+        if (!root) return;
+        const target = getActiveImportTarget();
+        if (target.type === 'run') {
+          root.innerHTML = `
+            <section class="panel auto-target">
+              <div class="auto-target-main">
+                <div class="eyebrow">Цель импорта</div>
+                <h2>Библиотека тест-кейсов + тест-ран «${escapeHtml(target.run.name)}»</h2>
+                <p>Найденные кейсы обновят библиотеку и результаты активного тест-рана. Кейсы вне тест-рана в него не добавляются.</p>
+              </div>
+              <button class="btn btn-secondary" type="button" data-action="open-active-target">
+                ${icon('chevron-right')}Открыть тест-ран
+              </button>
+            </section>`;
+          return;
+        }
+        if (target.type === 'plan') {
+          root.innerHTML = `
+            <section class="panel auto-target">
+              <div class="auto-target-main">
+                <div class="eyebrow">Цель импорта</div>
+                <h2>Библиотека тест-кейсов + тест-раны плана «${escapeHtml(target.plan.name)}»</h2>
+                <p>Найденные кейсы обновят библиотеку и результаты всех тест-ранов активного тест-плана, в которые входят эти кейсы.</p>
+              </div>
+              <button class="btn btn-secondary" type="button" data-action="open-active-target">
+                ${icon('chevron-right')}Открыть тест-план
+              </button>
+            </section>`;
+          return;
+        }
+        root.innerHTML = `
+          <section class="panel auto-target auto-target--library">
+            <div class="auto-target-main">
+              <div class="eyebrow">Цель импорта</div>
+              <h2>Только библиотека тест-кейсов</h2>
+              <p>Активный тест-ран или тест-план не выбран. Откройте тест-ран или тест-план, чтобы импорт обновлял и их результаты.</p>
+            </div>
+            <button class="btn btn-secondary" type="button" data-nav="runs">
+              ${icon('run')}Перейти к тест-ранам
+            </button>
+          </section>`;
       }
 
       function applyAutoReport(data) {
@@ -4376,20 +7257,60 @@
               ? 'Ни одна запись не сопоставлена с кейсами. Проверьте case_id.'
               : 'В отчёте не найдено валидных записей.',
             imported,
-            skipped
+            skipped,
+            runResultsUpdated: 0,
+            runsUpdated: 0
           };
         }
 
+        const target = getActiveImportTarget();
+        let targetRuns = [];
+        if (target.type === 'run') targetRuns = [target.run];
+        else if (target.type === 'plan') targetRuns = target.plan.runIds.map((runId) => getRunById(runId)).filter(Boolean);
+        const touchedRunIds = new Set();
+        const touchedResultKeys = new Set();
+        targetRuns.forEach((run) => {
+          let touched = false;
+          run.caseIds.forEach((caseId) => {
+            const sourceItem = importedMap.get(caseId);
+            if (!sourceItem) return;
+            const result = ensureRunResult(run, caseId);
+            if (!result) return;
+            result.status = sourceItem.status;
+            result.comment = sourceItem.comment;
+            result.source = 'auto';
+            result.stepResults = {};
+            result.failedStepId = null;
+            result.updatedAt = timestamp;
+            touched = true;
+            touchedResultKeys.add(`${run.id}::${caseId}`);
+          });
+          if (touched) {
+            run.updatedAt = timestamp;
+            touchedRunIds.add(run.id);
+          }
+        });
+        if (target.type === 'plan' && touchedRunIds.size) target.plan.updatedAt = timestamp;
+
         saveNow();
         const kind = skipped.length ? 'partial' : 'success';
+        const runResultsUpdated = touchedResultKeys.size;
+        const runsUpdated = touchedRunIds.size;
+        let message = kind === 'partial'
+          ? 'Найденные кейсы обновлены, часть записей пропущена — причины ниже.'
+          : 'Статусы, комментарии и отметки шагов обновлены. Сводка пересчитана.';
+        if (runResultsUpdated) {
+          message += ` Дополнительно обновлены результаты в тест-ранах: ${runsUpdated} ${runWord(runsUpdated)}, проверок: ${runResultsUpdated}.`;
+        }
         return {
           kind,
           title: kind === 'partial' ? 'Отчёт импортирован частично' : 'Отчёт импортирован',
-          message: kind === 'partial'
-            ? 'Найденные кейсы обновлены, часть записей пропущена — причины ниже.'
-            : 'Статусы, комментарии и отметки шагов обновлены. Сводка пересчитана.',
+          message,
           imported,
-          skipped
+          skipped,
+          runResultsUpdated,
+          runsUpdated,
+          targetType: target.type
         };
       }
 
@@ -4411,6 +7332,7 @@
 
         if (result.kind !== 'error' || imported.length || skipped.length) {
           html += `<p>Обновлено кейсов: <strong>${imported.length}</strong>`;
+          if (result.runResultsUpdated) html += ` · в тест-ранах: <strong>${result.runResultsUpdated}</strong>`;
           if (skipped.length) html += ` · пропущено записей: <strong>${skipped.length}</strong>`;
           html += '</p>';
         }
@@ -4447,6 +7369,7 @@
       }
 
       function syncAutoView() {
+        renderAutoTargetInfo();
         const field = $('#autoJson');
         if (field && field.value !== ui.importText) field.value = ui.importText;
         renderAutoResult();
@@ -4486,7 +7409,8 @@
         renderAutoResult();
         if (result.imported.length) {
           const skippedText = result.skipped.length ? `, пропущено записей: ${result.skipped.length}` : '';
-          toast(`Импортировано кейсов: ${result.imported.length}${skippedText}.`, result.kind === 'partial' ? 'warning' : 'success');
+          const runsText = result.runResultsUpdated ? `, результатов в тест-ранах: ${result.runResultsUpdated}` : '';
+          toast(`Импортировано кейсов: ${result.imported.length}${runsText}${skippedText}.`, result.kind === 'partial' ? 'warning' : 'success');
         } else {
           toast(result.message || 'Импорт не выполнен.', 'error');
         }
@@ -4576,10 +7500,11 @@
       function decodeProgress(code) {
         const cleaned = String(code || '').trim().replace(/\s+/g, '');
         if (!cleaned) throw new Error('Вставьте код прогресса.');
-        if (/^YA-QA-v\d+:/i.test(cleaned) && !/^YA-QA-v1:/i.test(cleaned)) {
+        const prefixMatch = /^YA-QA-v(\d+):/i.exec(cleaned);
+        if (prefixMatch && Number(prefixMatch[1]) > APP_VERSION) {
           throw new Error('Код создан в другой версии приложения.');
         }
-        let payload = cleaned.replace(/^YA-QA-v1:/i, '');
+        let payload = cleaned.replace(/^YA-QA-v\d+:/i, '');
         payload = payload.replace(/-/g, '+').replace(/_/g, '/');
         while (payload.length % 4 !== 0) payload += '=';
         if (!/^[A-Za-z0-9+/]+={0,2}$/.test(payload)) {
@@ -4609,7 +7534,7 @@
 
       function openProgressModal() {
         const code = encodeProgress();
-        const codeMeta = `${state.cases.length} ${caseWord(state.cases.length)} · ${code.length.toLocaleString('ru-RU')} символов`;
+        const codeMeta = `${stateCountsText(state)} · ${code.length.toLocaleString('ru-RU')} символов`;
         openModal({
           id: 'progress',
           className: 'modal--progress',
@@ -4625,7 +7550,7 @@
               </button>
             </div>
             <div class="modal-scroll">
-              <p class="modal-lead">Код содержит всю библиотеку кейсов и результаты текущего прогона. Его можно перенести на телефон или ноутбук: состояние полностью заменится данными из кода.</p>
+              <p class="modal-lead">Код содержит библиотеку тест-кейсов, тест-сьюты, тест-раны, тест-планы и их результаты. Его можно перенести на телефон или ноутбук: состояние полностью заменится данными из кода.</p>
 
               <section class="data-section" aria-labelledby="progressExportTitle">
                 <h3 id="progressExportTitle">Экспорт</h3>
@@ -4644,7 +7569,7 @@
 
               <section class="data-section" aria-labelledby="progressImportTitle">
                 <h3 id="progressImportTitle">Импорт</h3>
-                <p>Вставьте код с другого устройства. Текущие кейсы и результаты будут заменены — перед импортом сохраните резервную копию, если она нужна.</p>
+                <p>Вставьте код с другого устройства. Текущие тест-кейсы, тест-сьюты, тест-раны, тест-планы и результаты будут заменены — перед импортом сохраните резервную копию, если она нужна.</p>
                 <label class="field-label" for="progressImport">Код с другого устройства</label>
                 <textarea id="progressImport" class="code-input progress-import" rows="5" spellcheck="false" placeholder="Вставьте Base64-код прогресса…" autocomplete="off"></textarea>
                 <div class="form-error" id="progressError" role="alert" hidden></div>
@@ -4704,21 +7629,13 @@
         }
         openConfirm({
           title: 'Заменить текущие данные?',
-          message: `Код содержит ${imported.cases.length} ${caseWord(imported.cases.length)}. Все текущие кейсы, шаги и результаты будут заменены данными из кода.`,
+          message: `Код содержит: ${stateCountsText(imported)}. Все текущие тест-кейсы, тест-сьюты, тест-раны, тест-планы, шаги и результаты будут заменены данными из кода.`,
           confirmLabel: 'Импортировать',
           danger: true,
           onConfirm: () => {
-            state = imported;
-            saveNow();
-            ui.importResult = null;
+            applyImportedState(imported);
             closeModalById('progress');
-            if (ui.tab === 'cases') {
-              syncFilterControls();
-              renderCaseList();
-            } else {
-              renderView(ui.tab);
-            }
-            toast(`Прогресс импортирован: ${state.cases.length} ${caseWord(state.cases.length)}.`, 'success');
+            toast(`Прогресс импортирован: ${stateCountsText(state)}.`, 'success');
           }
         });
       }
@@ -4772,6 +7689,169 @@
         switch (action) {
           case 'open-progress':
             openProgressModal();
+            break;
+          case 'open-create-menu':
+            openCreateMenu();
+            break;
+          case 'close-create-menu':
+            closeModalById('create-menu');
+            break;
+          case 'open-more-menu':
+            openMoreMenu();
+            break;
+          case 'close-more-menu':
+            closeModalById('mobile-more');
+            break;
+          case 'new-suite':
+            closeModalById('create-menu');
+            openSuiteEditor(null);
+            break;
+          case 'new-run':
+            closeModalById('create-menu');
+            openRunEditor(null);
+            break;
+          case 'new-plan':
+            closeModalById('create-menu');
+            openPlanEditor(null);
+            break;
+          case 'open-suite':
+            openTestSuite(actionEl.dataset.id);
+            break;
+          case 'edit-suite':
+            openSuiteEditor(actionEl.dataset.id);
+            break;
+          case 'delete-suite':
+            requestDeleteSuite(actionEl.dataset.id);
+            break;
+          case 'close-suite-editor':
+            closeModalById('suite-editor');
+            break;
+          case 'suite-pick-cases':
+            if (suiteEditor) {
+              syncSuiteEditorFromForm();
+              openCasePicker({
+                title: suiteEditor.mode === 'edit' ? 'Состав тест-сьюта' : 'Тест-кейсы для тест-сьюта',
+                selectedIds: suiteEditor.selectedCaseIds,
+                onApply: (caseIds) => {
+                  if (!suiteEditor) return;
+                  suiteEditor.selectedCaseIds = caseIds;
+                  updateSuiteEditorSummary();
+                }
+              });
+            }
+            break;
+          case 'back-suites':
+            backToSuites();
+            break;
+          case 'open-run':
+            openTestRun(actionEl.dataset.id);
+            break;
+          case 'edit-run':
+            openRunEditor(actionEl.dataset.id);
+            break;
+          case 'delete-run':
+            requestDeleteRun(actionEl.dataset.id);
+            break;
+          case 'close-run-editor':
+            closeModalById('run-editor');
+            break;
+          case 'back-runs':
+            backToRuns();
+            break;
+          case 'back-to-plan':
+            backToPlan();
+            break;
+          case 'run-edit-cases':
+            openRunCasePicker(actionEl.dataset.id || ui.selectedRunId);
+            break;
+          case 'run-refresh-suites':
+            refreshRunFromSuites(actionEl.dataset.id || ui.selectedRunId);
+            break;
+          case 'run-restart':
+            requestRestartRun(actionEl.dataset.id || ui.selectedRunId);
+            break;
+          case 'open-test-run-case':
+            openRunner(actionEl.dataset.id, actionEl.dataset.runId);
+            break;
+          case 'open-plan':
+            openTestPlan(actionEl.dataset.id);
+            break;
+          case 'edit-plan':
+            openPlanEditor(actionEl.dataset.id);
+            break;
+          case 'delete-plan':
+            requestDeletePlan(actionEl.dataset.id);
+            break;
+          case 'close-plan-editor':
+            closeModalById('plan-editor');
+            break;
+          case 'plan-pick-runs':
+            if (planEditor) {
+              syncPlanEditorFromForm();
+              openRunPicker({
+                title: 'Тест-раны для тест-плана',
+                selectedIds: planEditor.selectedRunIds,
+                onApply: (runIds) => {
+                  if (!planEditor) return;
+                  planEditor.selectedRunIds = runIds;
+                  updatePlanEditorSummary();
+                }
+              });
+            }
+            break;
+          case 'back-plans':
+            backToPlans();
+            break;
+          case 'reset-suite-filter':
+            ui.filters.suiteQuery = '';
+            if ($('#suiteSearch')) $('#suiteSearch').value = '';
+            renderSuitesView();
+            break;
+          case 'reset-run-filter':
+            ui.filters.runQuery = '';
+            ui.filters.runStatus = 'all';
+            if ($('#runSearch')) $('#runSearch').value = '';
+            if ($('#runStatusFilter')) $('#runStatusFilter').value = 'all';
+            renderRunsView();
+            break;
+          case 'reset-plan-filter':
+            ui.filters.planQuery = '';
+            ui.filters.planStatus = 'all';
+            if ($('#planSearch')) $('#planSearch').value = '';
+            if ($('#planStatusFilter')) $('#planStatusFilter').value = 'all';
+            renderPlansView();
+            break;
+          case 'open-plan-run':
+            openTestRun(actionEl.dataset.runId, actionEl.dataset.planId || ui.selectedPlanId);
+            break;
+          case 'picker-apply':
+            applyPickerSelection();
+            break;
+          case 'picker-cancel':
+            closePicker();
+            break;
+          case 'open-active-target': {
+            const target = getActiveImportTarget();
+            if (target.type === 'run') openTestRun(target.run.id);
+            else if (target.type === 'plan') openTestPlan(target.plan.id);
+            break;
+          }
+          case 'pick-backup-file': {
+            const input = $('#backupFile');
+            if (input) input.click();
+            break;
+          }
+          case 'export-test-run-json':
+            exportTestRunJson(actionEl.dataset.id || ui.selectedRunId);
+            break;
+          case 'export-test-run-text':
+            exportTestRunText(actionEl.dataset.id || ui.selectedRunId);
+            break;
+          case 'export-plan-json':
+            exportPlanJson();
+            break;
+          case 'export-plan-text':
+            exportPlanText();
             break;
           case 'new-case':
             openCaseEditor(null);
@@ -4880,7 +7960,10 @@
         const nav = event.target.closest('[data-nav]');
         if (nav) {
           event.preventDefault();
-          navigate(nav.dataset.nav);
+          if (nav.closest('.modal')) {
+            while (modalStack.length) closeTopModal();
+          }
+          navigate(nav.dataset.nav, { resetSelection: true });
           return;
         }
         const actionEl = event.target.closest('[data-action]');
@@ -4895,6 +7978,26 @@
         if (target.id === 'caseSearch') {
           ui.filters.q = target.value;
           renderCaseList({ refreshTags: false });
+          return;
+        }
+        if (target.id === 'pickerSearch' && pickerState) {
+          pickerState.query = target.value;
+          renderPickerList();
+          return;
+        }
+        if (target.id === 'suiteSearch') {
+          ui.filters.suiteQuery = target.value;
+          renderSuitesView();
+          return;
+        }
+        if (target.id === 'runSearch') {
+          ui.filters.runQuery = target.value;
+          renderRunsView();
+          return;
+        }
+        if (target.id === 'planSearch') {
+          ui.filters.planQuery = target.value;
+          renderPlansView();
           return;
         }
         if (target.id === 'autoJson') {
@@ -4921,7 +8024,7 @@
         }
 
         if (!runnerCaseId) return;
-        const item = getCaseById(runnerCaseId);
+        const item = getRunnerItem();
         if (!item) return;
 
         if (target.matches('[data-step-actual]')) {
@@ -4931,6 +8034,7 @@
           result.actual = target.value;
           item.source = 'manual';
           item.updatedAt = nowIso();
+          syncRunnerItem(item);
           scheduleSave();
           refreshRunPreview(item);
           return;
@@ -4939,6 +8043,7 @@
           item.comment = target.value;
           item.source = 'manual';
           item.updatedAt = nowIso();
+          syncRunnerItem(item);
           scheduleSave();
           refreshRunPreview(item);
         }
@@ -4953,9 +8058,47 @@
           renderCaseList();
           return;
         }
+        if (target.id === 'pickerStatus' && pickerState) {
+          pickerState.status = target.value;
+          renderPickerList();
+          return;
+        }
+        if (target.id === 'pickerTag' && pickerState) {
+          pickerState.tag = target.value;
+          renderPickerList();
+          return;
+        }
+        if (target.id === 'backupFile') {
+          const file = target.files && target.files[0];
+          target.value = '';
+          if (file) importBackupFile(file);
+          return;
+        }
+        if (target.matches('[data-picker-case]') && pickerState) {
+          if (target.checked) pickerState.selected.add(target.dataset.pickerCase);
+          else pickerState.selected.delete(target.dataset.pickerCase);
+          updatePickerSelectedCount();
+          return;
+        }
+        if (target.matches('[data-picker-run]') && pickerState) {
+          if (target.checked) pickerState.selected.add(target.dataset.pickerRun);
+          else pickerState.selected.delete(target.dataset.pickerRun);
+          updatePickerSelectedCount();
+          return;
+        }
         if (target.id === 'filterTag') {
           ui.filters.tag = target.value;
           renderCaseList({ refreshTags: false });
+          return;
+        }
+        if (target.id === 'runStatusFilter') {
+          ui.filters.runStatus = target.value;
+          renderRunsView();
+          return;
+        }
+        if (target.id === 'planStatusFilter') {
+          ui.filters.planStatus = target.value;
+          renderPlansView();
           return;
         }
         if (target.id === 'filterPriority') {
@@ -4983,7 +8126,7 @@
         }
 
         if (!runnerCaseId) return;
-        const item = getCaseById(runnerCaseId);
+        const item = getRunnerItem();
         if (!item) return;
 
         if (target.matches('[data-step-check]')) {
@@ -4993,6 +8136,7 @@
           result.done = target.checked;
           item.source = 'manual';
           item.updatedAt = nowIso();
+          syncRunnerItem(item);
           scheduleSave();
           const wrapper = target.closest('.run-step');
           if (wrapper) wrapper.classList.toggle('is-done', target.checked);
@@ -5005,6 +8149,7 @@
           item.failedStepId = selected && item.steps.some((step) => step.id === selected) ? selected : null;
           item.source = 'manual';
           item.updatedAt = nowIso();
+          syncRunnerItem(item);
           scheduleSave();
           updateRunnerFaultMarks(item);
           refreshRunPreview(item);
@@ -5012,9 +8157,25 @@
       }
 
       function handleDocumentSubmit(event) {
-        if (event.target instanceof Element && event.target.id === 'caseForm') {
+        if (!(event.target instanceof Element)) return;
+        if (event.target.id === 'caseForm') {
           event.preventDefault();
           handleSaveCase();
+          return;
+        }
+        if (event.target.id === 'suiteForm') {
+          event.preventDefault();
+          handleSaveSuite();
+          return;
+        }
+        if (event.target.id === 'runForm') {
+          event.preventDefault();
+          handleSaveRun();
+          return;
+        }
+        if (event.target.id === 'planForm') {
+          event.preventDefault();
+          handleSavePlan();
         }
       }
 
