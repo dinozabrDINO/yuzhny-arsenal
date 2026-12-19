@@ -2487,6 +2487,13 @@
     .btn-ghost:hover { color: #000000; background: rgba(0, 0, 0, 0.05); }
     .btn-danger { border-color: rgba(254, 24, 30, 0.4); background: #FFFFFF; color: var(--brand-red); }
     .btn-danger:hover { border-color: var(--brand-red); background: rgba(254, 24, 30, 0.08); }
+    .btn-primary,
+    .btn-create,
+    .topbar .btn-primary,
+    .topbar .btn-create,
+    .desktop-nav .nav-link.is-active {
+      background-origin: border-box;
+    }
 
     :focus-visible { outline: 2px solid var(--brand-red); outline-offset: 2px; }
 
@@ -3133,7 +3140,7 @@
       </div>
       <div class="app-footer-bar">
         <div class="app-footer-bar-inner">
-          <span>© 2025 QA полигон</span>
+          <span>© QA полигон</span>
           <span>Тест-кейсы · прогоны · планы</span>
         </div>
       </div>
