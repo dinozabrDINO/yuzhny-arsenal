@@ -2327,34 +2327,44 @@ a:visited {
   <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0706" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.13. Сетевые запросы и отсутствие бесконечных циклов (FR-NETWORK-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Для QA: проверять отсутствие циклов через DevTools → Network (Fetch/XHR) на ключевых страницах и сценариях.</span></div>
 </div>
 </section>
-<section class="ft-added-section" data-ft-section="services-3-14">
-<h3 id="sec-3-14" class="doc-block heading-block" data-block-id="p-0900" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.14. Кнопка «Записаться на услугу» (FR-SERVICE-BOOKING-01)" data-subsection-id="3.14"><span class="h-num">3.14.</span> <span class="h-title">Кнопка «Записаться на услугу» (FR-SERVICE-BOOKING-01)</span></h3>
+<section class="ft-added-section" data-ft-section="cart-auth-3-14">
+<h3 id="sec-3-14" class="doc-block heading-block" data-block-id="p-1120" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.14. Корзина и авторизация через VK (FR-CART-AUTH-01)" data-subsection-id="3.14"><span class="h-num">3.14.</span> <span class="h-title">Корзина и авторизация через VK (FR-CART-AUTH-01)</span></h3>
 <div class="ft-list" role="list">
-  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0901" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.14. Кнопка «Записаться на услугу» (FR-SERVICE-BOOKING-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Кнопка «Записаться на услугу» кликабельна на странице «Услуги».</span></div>
-  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0902" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.14. Кнопка «Записаться на услугу» (FR-SERVICE-BOOKING-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Для авторизованного пользователя открывает форму записи: поля, валидация, кнопка отправки, сообщение об успехе.</span></div>
-  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0903" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.14. Кнопка «Записаться на услугу» (FR-SERVICE-BOOKING-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Для неавторизованного (гостя) открывает модалку авторизации (FR-ACCESS-01); запись не создаётся до входа; после входа — возврат к форме записи.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1121" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.14. Корзина и авторизация через VK (FR-CART-AUTH-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">После успешной авторизации (VK ID, логин/пароль) корзина должна быть пустой, если пользователь до входа ничего в неё не добавлял; предзаполненные/дефолтные товары не допускаются.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1122" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.14. Корзина и авторизация через VK (FR-CART-AUTH-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Товары, добавленные в корзину под конкретным пользователем, сохраняются при разлогине и повторном входе под тем же пользователем.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1123" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.14. Корзина и авторизация через VK (FR-CART-AUTH-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Корзины разных пользователей изолированы: после входа под другим пользователем товары предыдущего пользователя не отображаются.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1124" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.14. Корзина и авторизация через VK (FR-CART-AUTH-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Если авторизация не выполнена (неверные креды, отмена, не пройдена капча/подтверждение, сессия не создана), пользователь остаётся гостем: корзина не должна показывать товары как у авторизованного; при попытке добавить товар открывается модалка авторизации (см. FR-ACCESS-01); не должно быть подмены/дефолтных товаров.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1125" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.14. Корзина и авторизация через VK (FR-CART-AUTH-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Вход через VK: учитывать модалки «подтвердите, что вы не робот» с чек-боксом и повторное подтверждение после ввода кода/пароля; при отмене/непрохождении — вход не выполняется, корзина не меняется.</span></div>
 </div>
 </section>
 <section class="ft-added-section" data-ft-section="services-3-15">
-<h3 id="sec-3-15" class="doc-block heading-block" data-block-id="p-0910" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.15. Кнопка «Смотреть предложения» (FR-PROMO-02)" data-subsection-id="3.15"><span class="h-num">3.15.</span> <span class="h-title">Кнопка «Смотреть предложения» (FR-PROMO-02)</span></h3>
+<h3 id="sec-3-15" class="doc-block heading-block" data-block-id="p-0900" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.15. Кнопка «Записаться на услугу» (FR-SERVICE-BOOKING-01)" data-subsection-id="3.15"><span class="h-num">3.15.</span> <span class="h-title">Кнопка «Записаться на услугу» (FR-SERVICE-BOOKING-01)</span></h3>
 <div class="ft-list" role="list">
-  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0911" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.15. Кнопка «Смотреть предложения» (FR-PROMO-02)" data-type="Требование"><span class="marker">–</span><span class="list-text">Кнопка «Смотреть предложения» кликабельна на блоке «Уценка» / «Спецпредложения» / «Акции».</span></div>
-  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0912" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.15. Кнопка «Смотреть предложения» (FR-PROMO-02)" data-type="Требование"><span class="marker">–</span><span class="list-text">Ведёт на соответствующую страницу/подборку товаров: сетка, фильтры/сортировка, пустое состояние, клик по карточке — PDP.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0901" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.15. Кнопка «Записаться на услугу» (FR-SERVICE-BOOKING-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Кнопка «Записаться на услугу» кликабельна на странице «Услуги».</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0902" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.15. Кнопка «Записаться на услугу» (FR-SERVICE-BOOKING-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Для авторизованного пользователя открывает форму записи: поля, валидация, кнопка отправки, сообщение об успехе.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0903" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.15. Кнопка «Записаться на услугу» (FR-SERVICE-BOOKING-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Для неавторизованного (гостя) открывает модалку авторизации (FR-ACCESS-01); запись не создаётся до входа; после входа — возврат к форме записи.</span></div>
 </div>
 </section>
 <section class="ft-added-section" data-ft-section="services-3-16">
-<h3 id="sec-3-16" class="doc-block heading-block" data-block-id="p-0920" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.16. Кнопка/ссылка «Связаться с нами» (FR-CONTACT-01)" data-subsection-id="3.16"><span class="h-num">3.16.</span> <span class="h-title">Кнопка/ссылка «Связаться с нами» (FR-CONTACT-01)</span></h3>
+<h3 id="sec-3-16" class="doc-block heading-block" data-block-id="p-0910" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.16. Кнопка «Смотреть предложения» (FR-PROMO-02)" data-subsection-id="3.16"><span class="h-num">3.16.</span> <span class="h-title">Кнопка «Смотреть предложения» (FR-PROMO-02)</span></h3>
 <div class="ft-list" role="list">
-  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0921" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.16. Кнопка/ссылка «Связаться с нами» (FR-CONTACT-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Кнопка/ссылка «Связаться с нами» кликабельна в футере и других местах.</span></div>
-  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0922" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.16. Кнопка/ссылка «Связаться с нами» (FR-CONTACT-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Открывает страницу/модалку обратной связи с формой: имя, контакт, сообщение, отправка, валидация, успех.</span></div>
-  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0923" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.16. Кнопка/ссылка «Связаться с нами» (FR-CONTACT-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Контактные данные кликабельны (tel:, mailto:).</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0911" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.16. Кнопка «Смотреть предложения» (FR-PROMO-02)" data-type="Требование"><span class="marker">–</span><span class="list-text">Кнопка «Смотреть предложения» кликабельна на блоке «Уценка» / «Спецпредложения» / «Акции».</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0912" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.16. Кнопка «Смотреть предложения» (FR-PROMO-02)" data-type="Требование"><span class="marker">–</span><span class="list-text">Ведёт на соответствующую страницу/подборку товаров: сетка, фильтры/сортировка, пустое состояние, клик по карточке — PDP.</span></div>
 </div>
 </section>
 <section class="ft-added-section" data-ft-section="services-3-17">
-<h3 id="sec-3-17" class="doc-block heading-block" data-block-id="p-0930" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.17. Выравнивание карточек товаров (FR-UI-03)" data-subsection-id="3.17"><span class="h-num">3.17.</span> <span class="h-title">Выравнивание карточек товаров (FR-UI-03)</span></h3>
+<h3 id="sec-3-17" class="doc-block heading-block" data-block-id="p-0920" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.17. Кнопка/ссылка «Связаться с нами» (FR-CONTACT-01)" data-subsection-id="3.17"><span class="h-num">3.17.</span> <span class="h-title">Кнопка/ссылка «Связаться с нами» (FR-CONTACT-01)</span></h3>
 <div class="ft-list" role="list">
-  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0931" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.17. Выравнивание карточек товаров (FR-UI-03)" data-type="Требование"><span class="marker">–</span><span class="list-text">Во всех сетках карточек (главная, новинки, уценка, акции, каталог, категории, похожие) карточки в ряду имеют одинаковую высоту, выровненные названия/цены/статусы и кнопки «В корзину» по нижнему краю.</span></div>
-  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0932" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.17. Выравнивание карточек товаров (FR-UI-03)" data-type="Требование"><span class="marker">–</span><span class="list-text">Одинаковые отступы/gap, без «ступенек» и разъезжающихся кнопок при разной длине текста.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0921" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.17. Кнопка/ссылка «Связаться с нами» (FR-CONTACT-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Кнопка/ссылка «Связаться с нами» кликабельна в футере и других местах.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0922" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.17. Кнопка/ссылка «Связаться с нами» (FR-CONTACT-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Открывает страницу/модалку обратной связи с формой: имя, контакт, сообщение, отправка, валидация, успех.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0923" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.17. Кнопка/ссылка «Связаться с нами» (FR-CONTACT-01)" data-type="Требование"><span class="marker">–</span><span class="list-text">Контактные данные кликабельны (tel:, mailto:).</span></div>
+</div>
+</section>
+<section class="ft-added-section" data-ft-section="services-3-18">
+<h3 id="sec-3-18" class="doc-block heading-block" data-block-id="p-0930" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.18. Выравнивание карточек товаров (FR-UI-03)" data-subsection-id="3.18"><span class="h-num">3.18.</span> <span class="h-title">Выравнивание карточек товаров (FR-UI-03)</span></h3>
+<div class="ft-list" role="list">
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0931" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.18. Выравнивание карточек товаров (FR-UI-03)" data-type="Требование"><span class="marker">–</span><span class="list-text">Во всех сетках карточек (главная, новинки, уценка, акции, каталог, категории, похожие) карточки в ряду имеют одинаковую высоту, выровненные названия/цены/статусы и кнопки «В корзину» по нижнему краю.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0932" data-section="3. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ПО МОДУЛЯМ" data-subsection="3.18. Выравнивание карточек товаров (FR-UI-03)" data-type="Требование"><span class="marker">–</span><span class="list-text">Одинаковые отступы/gap, без «ступенек» и разъезжающихся кнопок при разной длине текста.</span></div>
 </div>
 </section>
 <h2 id="sec-4" class="doc-block heading-block" data-block-id="p-0188" data-section="4. ТРЕБОВАНИЯ К HANDOFF ДЛЯ ОРПО" data-section-id="4"><span class="h-num">4.</span> <span class="h-title">ТРЕБОВАНИЯ К HANDOFF ДЛЯ ОРПО</span></h2>
@@ -2388,6 +2398,10 @@ a:visited {
   <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0495" data-section="5. ПРОВЕРКА ОСНОВНОГО ФУНКЦИОНАЛА ПО ВСЕМУ САЙТУ (E2E / СМОУК / РЕГРЕСС)" data-subsection="5.1. Сквозные сценарии (критический путь пользователя)" data-type="Проверка" data-ft-added="scenario-14"><span class="marker">–</span><span class="list-text">Сценарий 14: Гость → «Услуги» → «Записаться на услугу» → модалка авторизации → вход → форма записи → отправка → успех.</span></div>
   <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0496" data-section="5. ПРОВЕРКА ОСНОВНОГО ФУНКЦИОНАЛА ПО ВСЕМУ САЙТУ (E2E / СМОУК / РЕГРЕСС)" data-subsection="5.1. Сквозные сценарии (критический путь пользователя)" data-type="Проверка" data-ft-added="scenario-15"><span class="marker">–</span><span class="list-text">Сценарий 15: «Уценка/Акции» → «Смотреть предложения» → страница подборки → клик по товару → PDP.</span></div>
   <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0497" data-section="5. ПРОВЕРКА ОСНОВНОГО ФУНКЦИОНАЛА ПО ВСЕМУ САЙТУ (E2E / СМОУК / РЕГРЕСС)" data-subsection="5.1. Сквозные сценарии (критический путь пользователя)" data-type="Проверка" data-ft-added="scenario-16"><span class="marker">–</span><span class="list-text">Сценарий 16: Футер → «Связаться с нами» → форма → валидация/отправка → сообщение об успехе.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0550" data-section="5. ПРОВЕРКА ОСНОВНОГО ФУНКЦИОНАЛА ПО ВСЕМУ САЙТУ (E2E / СМОУК / РЕГРЕСС)" data-subsection="5.1. Сквозные сценарии (критический путь пользователя)" data-type="Проверка" data-ft-added="scenario-17"><span class="marker">–</span><span class="list-text">Сценарий 17: Гость с пустой корзиной → вход через VK (с прохождением модалок-капч) → корзина пуста.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0551" data-section="5. ПРОВЕРКА ОСНОВНОГО ФУНКЦИОНАЛА ПО ВСЕМУ САЙТУ (E2E / СМОУК / РЕГРЕСС)" data-subsection="5.1. Сквозные сценарии (критический путь пользователя)" data-type="Проверка" data-ft-added="scenario-18"><span class="marker">–</span><span class="list-text">Сценарий 18: Авторизованный пользователь добавляет товар → разлогин → повторный вход тем же пользователем → товар сохранился в корзине.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0552" data-section="5. ПРОВЕРКА ОСНОВНОГО ФУНКЦИОНАЛА ПО ВСЕМУ САЙТУ (E2E / СМОУК / РЕГРЕСС)" data-subsection="5.1. Сквозные сценарии (критический путь пользователя)" data-type="Проверка" data-ft-added="scenario-19"><span class="marker">–</span><span class="list-text">Сценарий 19: Вход другим пользователем → корзина пуста/не содержит товары первого.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-0553" data-section="5. ПРОВЕРКА ОСНОВНОГО ФУНКЦИОНАЛА ПО ВСЕМУ САЙТУ (E2E / СМОУК / РЕГРЕСС)" data-subsection="5.1. Сквозные сценарии (критический путь пользователя)" data-type="Проверка" data-ft-added="scenario-20"><span class="marker">–</span><span class="list-text">Сценарий 20: Неуспешный вход (неверный пароль, отмена, не пройдена капча) → корзина не содержит товаров, пользователь гость.</span></div>
 </div>
 <h3 id="sec-5-2" class="doc-block heading-block" data-block-id="p-0215" data-section="5. ПРОВЕРКА ОСНОВНОГО ФУНКЦИОНАЛА ПО ВСЕМУ САЙТУ (E2E / СМОУК / РЕГРЕСС)" data-subsection="5.2. Проверка навигации и контента по всему сайту" data-subsection-id="5.2"><span class="h-num">5.2.</span> <span class="h-title">Проверка навигации и контента по всему сайту</span></h3>
 <div class="ft-list" role="list">
@@ -2756,6 +2770,32 @@ a:visited {
   <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1005" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.9. Проверки кнопок «Записаться на услугу», «Смотреть предложения», «Связаться с нами» и выравнивания карточек" data-type="Проверка"><span class="marker">–</span><span class="list-text">Выравнивание карточек: на всех страницах и брейкпоинтах (1440/1280/1024/768/430/375/320) карточки в одном ряду одинаковой высоты, кнопки «В корзину» на одной линии, названия/цены не «плывут»; нет ступенек и наездов.</span></div>
 </div>
 </section>
+<section class="ft-added-section" data-ft-section="cart-auth-8-10">
+<h3 id="sec-8-10" class="doc-block heading-block" data-block-id="p-1100" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10. Проверки корзины и авторизации через VK" data-subsection-id="8.10"><span class="h-num">8.10.</span> <span class="h-title">Проверки корзины и авторизации через VK</span></h3>
+<h4 id="sec-8-10-1" class="doc-block heading-block" data-block-id="p-1101" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10.1. Вход через VK и пустая корзина" data-subsection-id="8.10.1"><span class="h-num">8.10.1.</span> <span class="h-title">Вход через VK и пустая корзина</span></h4>
+<div class="ft-list" role="list">
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1102" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10.1. Вход через VK и пустая корзина" data-type="Проверка"><span class="marker">–</span><span class="list-text">Гость с пустой корзиной → вход через VK → корзина остаётся пустой (нет дефолтных товаров).</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1103" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10.1. Вход через VK и пустая корзина" data-type="Проверка"><span class="marker">–</span><span class="list-text">Вход под новым/существующим пользователем, который ранее не добавлял товары → корзина пуста.</span></div>
+</div>
+<h4 id="sec-8-10-2" class="doc-block heading-block" data-block-id="p-1104" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10.2. Сохранение корзины пользователя" data-subsection-id="8.10.2"><span class="h-num">8.10.2.</span> <span class="h-title">Сохранение корзины пользователя</span></h4>
+<div class="ft-list" role="list">
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1105" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10.2. Сохранение корзины пользователя" data-type="Проверка"><span class="marker">–</span><span class="list-text">Авторизованный пользователь добавляет товар → разлогин → повторный вход тем же пользователем → товар остаётся в корзине, количество и цена корректны.</span></div>
+</div>
+<h4 id="sec-8-10-3" class="doc-block heading-block" data-block-id="p-1106" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10.3. Изоляция корзин" data-subsection-id="8.10.3"><span class="h-num">8.10.3.</span> <span class="h-title">Изоляция корзин</span></h4>
+<div class="ft-list" role="list">
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1107" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10.3. Изоляция корзин" data-type="Проверка"><span class="marker">–</span><span class="list-text">Пользователь A добавляет товар → вход под пользователем B → корзина B не содержит товары A.</span></div>
+</div>
+<h4 id="sec-8-10-4" class="doc-block heading-block" data-block-id="p-1108" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10.4. Неуспешная авторизация" data-subsection-id="8.10.4"><span class="h-num">8.10.4.</span> <span class="h-title">Неуспешная авторизация</span></h4>
+<div class="ft-list" role="list">
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1109" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10.4. Неуспешная авторизация" data-type="Проверка"><span class="marker">–</span><span class="list-text">Неверный пароль/логин, отмена входа, не пройдена капча/подтверждение → пользователь остаётся гостем; корзина не показывает товары как у авторизованного; статус «гость»; модалка авторизации при добавлении товара.</span></div>
+</div>
+<h4 id="sec-8-10-5" class="doc-block heading-block" data-block-id="p-1110" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10.5. Модалки VK «подтвердите, что вы не робот»" data-subsection-id="8.10.5"><span class="h-num">8.10.5.</span> <span class="h-title">Модалки VK «подтвердите, что вы не робот»</span></h4>
+<div class="ft-list" role="list">
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1111" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10.5. Модалки VK «подтвердите, что вы не робот»" data-type="Проверка"><span class="marker">–</span><span class="list-text">При входе через VK после ввода логина может появиться модалка с чек-боксом — её нужно пройти.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1112" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10.5. Модалки VK «подтвердите, что вы не робот»" data-type="Проверка"><span class="marker">–</span><span class="list-text">После ввода кода/пароля может появиться повторная модалка с чек-боксом — её также нужно пройти.</span></div>
+  <div class="doc-block list-row level-1" role="listitem" data-block-id="p-1113" data-section="8. ДЕТАЛЬНЫЕ ПРОВЕРКИ РАЗДЕЛОВ МЕНЮ, ХЕДЕРА, ФУТЕРА И ПЕРЕХОДОВ" data-subsection="8.10.5. Модалки VK «подтвердите, что вы не робот»" data-type="Проверка"><span class="marker">–</span><span class="list-text">Если чек-бокс не отмечен/модалка закрыта — авторизация не завершается, корзина не меняется, пользователь гость.</span></div>
+</div>
+</section>
 
             </div>
           </article>
@@ -2853,7 +2893,7 @@ a:visited {
 
   var DOC_KEY = "ft_yuzhny_doc_v1";
   var DOC_SCHEMA_KEY = "ft_yuzhny_doc_schema_v1";
-  var DOC_SCHEMA_VALUE = "services-2026-12";
+  var DOC_SCHEMA_VALUE = "cart-auth-2026-12";
   var COMMENTS_KEY = "ft_yuzhny_comments_v1";
   var AUTHOR_KEY = "ft_yuzhny_author_v1";
   var INCLUDE_COMMENTS_KEY = "ft_yuzhny_include_comments_v1";
@@ -3107,11 +3147,45 @@ a:visited {
       changed = true;
     }
 
+    function shiftServiceGroup(doc, oldNum, newNum) {
+      var heading = doc.content.querySelector('#sec-3-' + oldNum);
+      if (!heading) {
+        return false;
+      }
+      var group = heading.closest("section.ft-added-section");
+      if (!group) {
+        return false;
+      }
+      group.setAttribute("data-ft-section", "services-3-" + newNum);
+      heading.id = "sec-3-" + newNum;
+      var subsection = heading.getAttribute("data-subsection") || "";
+      heading.setAttribute("data-subsection", subsection.replace("3." + oldNum + ".", "3." + newNum + "."));
+      heading.setAttribute("data-subsection-id", "3." + newNum);
+      var hNum = heading.querySelector(".h-num");
+      if (hNum) {
+        hNum.textContent = "3." + newNum + ".";
+      }
+      Array.prototype.forEach.call(group.querySelectorAll(".list-row"), function (row) {
+        var rs = row.getAttribute("data-subsection") || "";
+        row.setAttribute("data-subsection", rs.replace("3." + oldNum + ".", "3." + newNum + "."));
+      });
+      return true;
+    }
+
+    var oldService14 = saved.content.querySelector("#sec-3-14");
+    if (oldService14 && cleanText(oldService14.textContent).indexOf("Записаться на услугу") >= 0 && !saved.content.querySelector("#sec-3-18")) {
+      shiftServiceGroup(saved, 17, 18);
+      shiftServiceGroup(saved, 16, 17);
+      shiftServiceGroup(saved, 15, 16);
+      shiftServiceGroup(saved, 14, 15);
+      changed = true;
+    }
+
     var serviceGroups = [
-      { gid: 'services-3-14', sid: '#sec-3-14' },
       { gid: 'services-3-15', sid: '#sec-3-15' },
       { gid: 'services-3-16', sid: '#sec-3-16' },
-      { gid: 'services-3-17', sid: '#sec-3-17' }
+      { gid: 'services-3-17', sid: '#sec-3-17' },
+      { gid: 'services-3-18', sid: '#sec-3-18' }
     ];
     for (var gi = 0; gi < serviceGroups.length; gi++) {
       var serviceGroup = builtin.content.querySelector('[data-ft-section="' + serviceGroups[gi].gid + '"]');
@@ -3124,6 +3198,22 @@ a:visited {
         }
         changed = true;
       }
+    }
+
+    var cartAuthGroup = builtin.content.querySelector('[data-ft-section="cart-auth-3-14"]');
+    if (cartAuthGroup && !saved.content.querySelector("#sec-3-14")) {
+      var cartAnchor15 = saved.content.querySelector("#sec-3-15");
+      if (cartAnchor15) {
+        cartAnchor15.before(cartAuthGroup.cloneNode(true));
+      } else {
+        var cartAnchor4 = saved.content.querySelector("#sec-4");
+        if (cartAnchor4) {
+          cartAnchor4.before(cartAuthGroup.cloneNode(true));
+        } else {
+          saved.content.appendChild(cartAuthGroup.cloneNode(true));
+        }
+      }
+      changed = true;
     }
 
     var scenario12 = builtin.content.querySelector('[data-ft-added="scenario-12"]');
@@ -3195,6 +3285,38 @@ a:visited {
       }
     }
 
+    var cartScenarios = [
+      { added: 'scenario-17', id: 'p-0550' },
+      { added: 'scenario-18', id: 'p-0551' },
+      { added: 'scenario-19', id: 'p-0552' },
+      { added: 'scenario-20', id: 'p-0553' }
+    ];
+    for (var ci = 0; ci < cartScenarios.length; ci++) {
+      var cartScenario = builtin.content.querySelector('[data-ft-added="' + cartScenarios[ci].added + '"]');
+      if (cartScenario && !saved.content.querySelector('[data-block-id="' + cartScenarios[ci].id + '"]')) {
+        var insertedCartScenario = cartScenario.cloneNode(true);
+        if (previousScenario) {
+          previousScenario.after(insertedCartScenario);
+        } else {
+          var anchor52Cart = saved.content.querySelector("#sec-5-2");
+          if (anchor52Cart) {
+            var previousListCart = anchor52Cart.previousElementSibling;
+            if (previousListCart && previousListCart.classList.contains("ft-list")) {
+              previousListCart.appendChild(insertedCartScenario);
+            } else {
+              anchor52Cart.before(insertedCartScenario);
+            }
+          } else {
+            saved.content.appendChild(insertedCartScenario);
+          }
+        }
+        previousScenario = insertedCartScenario;
+        changed = true;
+      } else {
+        previousScenario = saved.content.querySelector('[data-block-id="' + cartScenarios[ci].id + '"]');
+      }
+    }
+
     var catalog61 = builtin.content.querySelector('[data-ft-added="catalog-6-1"]');
     if (catalog61 && !saved.content.querySelector('[data-block-id="p-0493"]')) {
       var anchor62 = saved.content.querySelector("#sec-6-2");
@@ -3226,6 +3348,12 @@ a:visited {
     var group89 = builtin.content.querySelector('[data-ft-section="services-8-9"]');
     if (group89 && !saved.content.querySelector("#sec-8-9")) {
       saved.content.appendChild(group89.cloneNode(true));
+      changed = true;
+    }
+
+    var group810 = builtin.content.querySelector('[data-ft-section="cart-auth-8-10"]');
+    if (group810 && !saved.content.querySelector("#sec-8-10")) {
+      saved.content.appendChild(group810.cloneNode(true));
       changed = true;
     }
 
