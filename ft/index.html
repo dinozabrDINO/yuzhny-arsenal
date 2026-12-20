@@ -120,6 +120,10 @@ a:hover {
   text-decoration: underline;
 }
 
+a:visited {
+  color: var(--red);
+}
+
 :focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 2px;
@@ -631,7 +635,27 @@ a:hover {
 }
 
 .doc-body a {
+  color: var(--red);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  cursor: pointer;
   overflow-wrap: anywhere;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.doc-body a:visited {
+  color: var(--red);
+}
+
+.doc-body a:hover {
+  color: var(--burgundy);
+  text-decoration-thickness: 2px;
+}
+
+.doc-body a:focus-visible {
+  border-radius: 3px;
+  outline-offset: 2px;
 }
 
 .doc-cover {
@@ -2815,6 +2839,83 @@ a:hover {
     return String(value == null ? "" : value).replace(/\s+/g, " ").trim();
   }
 
+  function autoLinkSourceUrls() {
+    if (!docContent) {
+      return 0;
+    }
+
+    var containers = docContent.querySelectorAll(".sources-card .list-text, .source-row .list-text");
+    var changed = 0;
+
+    Array.prototype.forEach.call(containers, function (container) {
+      Array.prototype.forEach.call(container.querySelectorAll("a[href]"), function (anchor) {
+        anchor.setAttribute("target", "_blank");
+        anchor.setAttribute("rel", "noopener noreferrer");
+      });
+
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          if (node.parentElement && node.parentElement.closest("a")) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return /https?:\/\//i.test(node.nodeValue || "") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+
+      var textNodes = [];
+      while (walker.nextNode()) {
+        textNodes.push(walker.currentNode);
+      }
+
+      textNodes.forEach(function (node) {
+        var text = node.nodeValue || "";
+        var parts = text.split(/(https?:\/\/[^\s<>"']+)/gi);
+        if (parts.length < 2) {
+          return;
+        }
+
+        var fragment = document.createDocumentFragment();
+        var hasLink = false;
+
+        parts.forEach(function (part) {
+          if (!part) {
+            return;
+          }
+          if (/^https?:\/\//i.test(part)) {
+            var raw = part;
+            var url = raw;
+            var trailing = "";
+            while (/[.,;:!?)]$/.test(url)) {
+              trailing = url.slice(-1) + trailing;
+              url = url.slice(0, -1);
+            }
+            if (url.length > 8) {
+              var anchor = document.createElement("a");
+              anchor.href = url;
+              anchor.target = "_blank";
+              anchor.rel = "noopener noreferrer";
+              anchor.textContent = url;
+              fragment.appendChild(anchor);
+              hasLink = true;
+              if (trailing) {
+                fragment.appendChild(document.createTextNode(trailing));
+              }
+              return;
+            }
+          }
+          fragment.appendChild(document.createTextNode(part));
+        });
+
+        if (hasLink) {
+          node.parentNode.replaceChild(fragment, node);
+          changed += 1;
+        }
+      });
+    });
+
+    return changed;
+  }
+
   function nowIso() {
     return new Date().toISOString();
   }
@@ -3073,12 +3174,14 @@ a:hover {
     editToggle.classList.toggle("btn-primary", !editing);
     editToggle.classList.toggle("btn-header-light", editing);
     hideSelectionToolbar();
+    autoLinkSourceUrls();
     if (editing) {
       showToast("Режим редактирования включён");
     }
   }
 
   function saveDocument() {
+    autoLinkSourceUrls();
     var html = docContent.innerHTML;
     if (!storageSet(DOC_KEY, html)) {
       showToast("Не удалось сохранить изменения в localStorage");
@@ -3103,6 +3206,7 @@ a:hover {
 
   function resetDocument() {
     docContent.innerHTML = originalHtml;
+    autoLinkSourceUrls();
     storageRemove(DOC_KEY);
     savedHtml = null;
     dirty = false;
@@ -3630,6 +3734,7 @@ a:hover {
   }
 
   function preparePrintComments() {
+    autoLinkSourceUrls();
     if (!printComments) {
       return;
     }
@@ -3702,6 +3807,7 @@ a:hover {
   }
 
   function exportWord() {
+    autoLinkSourceUrls();
     var clone = docContent.cloneNode(true);
     clone.removeAttribute("contenteditable");
     Array.prototype.forEach.call(clone.querySelectorAll("[contenteditable]"), function (el) {
@@ -3725,6 +3831,13 @@ a:hover {
     showToast("Word-файл сформирован");
   }
 
+  function excelLinkCell(text, url) {
+    if (!url) {
+      return text;
+    }
+    return { t: "s", v: text, l: { Target: url, Tooltip: url } };
+  }
+
   function collectExcelRows() {
     var rows = [["Раздел", "Подраздел-ID", "Требование-Проверка", "Тип"]];
     var section = "";
@@ -3741,7 +3854,17 @@ a:hover {
         subsection = cleanText(node.textContent);
         return;
       }
-      if (!node.classList.contains("list-row") || node.classList.contains("source-row")) {
+      if (!node.classList.contains("list-row")) {
+        return;
+      }
+
+      if (node.classList.contains("source-row")) {
+        var sourceTextNode = node.querySelector(".list-text") || node;
+        var sourceText = cleanText(sourceTextNode.textContent);
+        if (sourceText) {
+          var sourceLink = node.querySelector("a[href]");
+          rows.push(["Источники", "", excelLinkCell(sourceText, sourceLink ? sourceLink.href : ""), "Источник"]);
+        }
         return;
       }
 
@@ -3788,12 +3911,24 @@ a:hover {
     return rows;
   }
 
+  function excelCellHtml(cell) {
+    if (cell && typeof cell === "object" && cell.v !== undefined) {
+      var href = cell.l && cell.l.Target ? cell.l.Target : "";
+      var text = escapeHtml(cell.v);
+      if (href) {
+        return '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + text + "</a>";
+      }
+      return text;
+    }
+    return escapeHtml(cell == null ? "" : cell);
+  }
+
   function exportExcelFallback(rows, commentRows) {
     var table = "<table border=\"1\" cellspacing=\"0\" cellpadding=\"4\">" +
       rows.map(function (row, rowIndex) {
         return "<tr>" + row.map(function (cell) {
           var tag = rowIndex === 0 ? "th" : "td";
-          return "<" + tag + ">" + escapeHtml(cell) + "</" + tag + ">";
+          return "<" + tag + ">" + excelCellHtml(cell) + "</" + tag + ">";
         }).join("") + "</tr>";
       }).join("") + "</table>";
 
@@ -3803,7 +3938,7 @@ a:hover {
         commentRows.map(function (row, rowIndex) {
           return "<tr>" + row.map(function (cell) {
             var tag = rowIndex === 0 ? "th" : "td";
-            return "<" + tag + ">" + escapeHtml(cell) + "</" + tag + ">";
+            return "<" + tag + ">" + excelCellHtml(cell) + "</" + tag + ">";
           }).join("") + "</tr>";
         }).join("") + "</table>";
     }
@@ -3815,6 +3950,7 @@ a:hover {
   }
 
   function exportExcel() {
+    autoLinkSourceUrls();
     var rows = collectExcelRows();
     var commentRows = collectExcelCommentRows();
 
@@ -3848,6 +3984,12 @@ a:hover {
       savedHtml = storedDoc;
     } else {
       savedHtml = null;
+    }
+
+    var linkifiedOnLoad = autoLinkSourceUrls();
+    if (storedDoc && linkifiedOnLoad) {
+      savedHtml = docContent.innerHTML;
+      storageSet(DOC_KEY, savedHtml);
     }
 
     author = storageGet(AUTHOR_KEY) || "Рецензент";
@@ -3958,6 +4100,18 @@ a:hover {
     docContent.addEventListener("pointerup", function (event) {
       var target = event.target;
       window.setTimeout(function () { captureSelection({ target: target }); }, 0);
+    });
+
+    docContent.addEventListener("click", function (event) {
+      if (!editing || !(event.ctrlKey || event.metaKey) || !(event.target instanceof Element)) {
+        return;
+      }
+      var link = event.target.closest("a[href]");
+      if (!link) {
+        return;
+      }
+      event.preventDefault();
+      window.open(link.href, "_blank", "noopener,noreferrer");
     });
 
     docContent.addEventListener("keyup", function (event) {
