@@ -2742,6 +2742,70 @@
       .app-footer-brand { font-size: 16px; }
     }
 
+    /* Секции тест-сьюта и группировка кейсов */
+    .suite-case-toolbar { margin-top: 18px; margin-bottom: 16px; }
+    .suite-tree { display: flex; flex-direction: column; gap: 14px; }
+    .suite-tree-section {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+    .suite-tree-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      list-style: none;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .suite-tree-summary::-webkit-details-marker { display: none; }
+    .suite-tree-summary::before {
+      content: '▸';
+      display: inline-block;
+      color: var(--brand-red);
+      font-size: 15px;
+      line-height: 1;
+      transition: transform 0.15s ease;
+    }
+    .suite-tree-section[open] > .suite-tree-summary::before { transform: rotate(90deg); }
+    .suite-tree-title { flex: 1 1 auto; min-width: 0; }
+    .suite-tree-meta {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12.4px;
+      white-space: nowrap;
+    }
+    .suite-tree-body { padding: 0 16px 16px; border-top: 1px solid var(--line); }
+    .suite-tree-body .entity-case-list { padding-top: 12px; }
+    .case-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+    .case-group:last-child { margin-bottom: 0; }
+    .case-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 2px;
+    }
+    .case-group-head h2,
+    .case-group-head h3 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 700;
+    }
+    @media (max-width: 600px) {
+      .suite-tree-summary { padding: 12px 13px; gap: 8px; }
+      .suite-tree-meta { font-size: 11.6px; }
+      .suite-tree-body { padding: 0 12px 12px; }
+      .case-group-head { align-items: flex-start; }
+      .case-group-head h2, .case-group-head h3 { font-size: 17px; line-height: 23px; }
+    }
+
   </style>
 </head>
 <body>
@@ -2882,7 +2946,7 @@
           <div class="page-title-wrap">
             <div class="eyebrow">Библиотека проверок</div>
             <h1 id="casesTitle">Тест-кейсы</h1>
-            <p class="page-sub">Единый плоский список. Модуль и зона проверки задаются тегами, а не отдельными разделами.</p>
+            <p class="page-sub">Кейсы сгруппированы по секциям активного тест-сьюта. Теги помогают фильтровать проверки, а секция задаётся в карточке кейса.</p>
           </div>
           <div class="head-actions">
             <button class="btn btn-secondary" type="button" data-action="pick-backup-file">
@@ -3186,7 +3250,7 @@
       /* ============================================================
          Константы и состояние
          ============================================================ */
-      const APP_VERSION = 2;
+      const APP_VERSION = 3;
       const STORAGE_KEY = 'yuzhny-arsenal-qa-v1';
       const STATUSES = ['Untested', 'Passed', 'Failed', 'Blocked'];
       const RUN_STATUS_ORDER = ['Passed', 'Failed', 'Blocked', 'Untested'];
@@ -3257,6 +3321,7 @@
       }
       function caseWord(count) { return plural(count, 'кейс', 'кейса', 'кейсов'); }
       function stepWord(count) { return plural(count, 'шаг', 'шага', 'шагов'); }
+      function sectionWord(count) { return plural(count, 'секция', 'секции', 'секций'); }
       function suiteWord(count) { return plural(count, 'тест-сьют', 'тест-сьюта', 'тест-сьютов'); }
       function runWord(count) { return plural(count, 'тест-ран', 'тест-рана', 'тест-ранов'); }
       function planWord(count) { return plural(count, 'тест-план', 'тест-плана', 'тест-планов'); }
@@ -3364,6 +3429,7 @@
         }
 
         const comment = typeof raw.comment === 'string' ? raw.comment : '';
+        const legacyIds = normalizeTags(raw.legacyIds).filter((alias) => alias.toLowerCase() !== id.toLowerCase());
         const source = raw.source === 'manual' || raw.source === 'auto' ? raw.source : null;
         let failedStepId = null;
         if (typeof raw.failedStepId === 'string' && steps.some((step) => step.id === raw.failedStepId)) {
@@ -3395,6 +3461,7 @@
           comment,
           failedStepId,
           stepResults,
+          legacyIds,
           source,
           createdAt: isIsoDate(raw.createdAt) ? raw.createdAt : nowIso(),
           updatedAt: isIsoDate(raw.updatedAt) ? raw.updatedAt : nowIso()
@@ -3466,15 +3533,52 @@
         return id;
       }
 
+      function normalizeSuiteSection(raw, index, caseByKey) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+          throw new Error(`Секция №${index + 1}: ожидается объект.`);
+        }
+        return {
+          id: entityId(raw, 'section'),
+          name: requireEntityName(raw, 'Секция', index),
+          description: typeof raw.description === 'string' ? raw.description : '',
+          caseIds: resolveIdList(raw.caseIds, caseByKey),
+          createdAt: isIsoDate(raw.createdAt) ? raw.createdAt : nowIso(),
+          updatedAt: isIsoDate(raw.updatedAt) ? raw.updatedAt : nowIso()
+        };
+      }
+
       function normalizeSuite(raw, index, caseByKey) {
         if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
           throw new Error(`Тест-сьют №${index + 1}: ожидается объект.`);
         }
+        if (raw.sections !== undefined && raw.sections !== null && !Array.isArray(raw.sections)) {
+          throw new Error(`Тест-сьют ${raw.name || index + 1}: поле sections должно быть массивом секций.`);
+        }
+        const sections = [];
+        const seenSectionIds = new Set();
+        (raw.sections || []).forEach((item, sectionIndex) => {
+          const normalized = normalizeSuiteSection(item, sectionIndex, caseByKey);
+          const key = normalized.id.toLowerCase();
+          if (seenSectionIds.has(key)) throw new Error(`Повторяющийся ID секции: ${normalized.id}.`);
+          seenSectionIds.add(key);
+          sections.push(normalized);
+        });
+        const caseIds = resolveIdList(raw.caseIds, caseByKey);
+        const seenCases = new Set(caseIds.map((caseId) => caseId.toLowerCase()));
+        sections.forEach((section) => {
+          section.caseIds.forEach((caseId) => {
+            const key = caseId.toLowerCase();
+            if (seenCases.has(key)) return;
+            seenCases.add(key);
+            caseIds.push(caseId);
+          });
+        });
         return {
           id: entityId(raw, 'suite'),
           name: requireEntityName(raw, 'Тест-сьют', index),
           description: typeof raw.description === 'string' ? raw.description : '',
-          caseIds: resolveIdList(raw.caseIds, caseByKey),
+          caseIds,
+          sections,
           createdAt: isIsoDate(raw.createdAt) ? raw.createdAt : nowIso(),
           updatedAt: isIsoDate(raw.updatedAt) ? raw.updatedAt : nowIso()
         };
@@ -3520,6 +3624,56 @@
           runIds: resolveIdList(raw.runIds, runByKey),
           createdAt: isIsoDate(raw.createdAt) ? raw.createdAt : nowIso(),
           updatedAt: isIsoDate(raw.updatedAt) ? raw.updatedAt : nowIso()
+        };
+      }
+
+      function migrateLegacySuitesToSections(suites) {
+        const mainName = 'Южный арсенал';
+        let mainId = 'suite_yuzhny_arsenal';
+        let suffix = 2;
+        const usedSuiteIds = new Set(suites.map((suite) => suite.id.toLowerCase()));
+        while (usedSuiteIds.has(mainId.toLowerCase())) {
+          mainId = `suite_yuzhny_arsenal_${suffix}`;
+          suffix += 1;
+        }
+        const usedSectionIds = new Set();
+        const sections = suites.map((suite, index) => {
+          const base = String(suite.id || `suite_${index + 1}`).replace(/^suite_/i, '');
+          let sectionId = `section_${base}`;
+          let sectionSuffix = 2;
+          while (usedSectionIds.has(sectionId.toLowerCase())) {
+            sectionId = `section_${base}_${sectionSuffix}`;
+            sectionSuffix += 1;
+          }
+          usedSectionIds.add(sectionId.toLowerCase());
+          return {
+            id: sectionId,
+            name: suite.name,
+            description: suite.description || '',
+            caseIds: suite.caseIds.slice(),
+            createdAt: suite.createdAt,
+            updatedAt: suite.updatedAt
+          };
+        });
+        const caseIds = [];
+        const seenCases = new Set();
+        sections.forEach((section) => {
+          section.caseIds.forEach((caseId) => {
+            const key = caseId.toLowerCase();
+            if (seenCases.has(key)) return;
+            seenCases.add(key);
+            caseIds.push(caseId);
+          });
+        });
+        const createdAt = suites.reduce((min, suite) => (!min || suite.createdAt < min ? suite.createdAt : min), '') || nowIso();
+        return {
+          id: mainId,
+          name: mainName,
+          description: `Основной тест-сьют магазина: ${sections.length} ${sectionWord(sections.length)} и ${caseIds.length} ${caseWord(caseIds.length)}.`,
+          caseIds,
+          sections,
+          createdAt,
+          updatedAt: nowIso()
         };
       }
 
@@ -3585,6 +3739,18 @@
         });
         const planByKey = new Map(testPlans.map((item) => [item.id.toLowerCase(), item]));
 
+        let finalSuites = suites;
+        if (Number(raw.version || 1) < 3 && suites.length && !suites.some((suite) => suite.sections && suite.sections.length)) {
+          const oldSuiteIds = new Set(suites.map((suite) => suite.id.toLowerCase()));
+          const mainSuite = migrateLegacySuitesToSections(suites);
+          testRuns.forEach((run) => {
+            if (run.suiteIds.some((suiteId) => oldSuiteIds.has(suiteId.toLowerCase()))) {
+              run.suiteIds = [mainSuite.id];
+            }
+          });
+          finalSuites = [mainSuite];
+        }
+
         let maxNumber = 0;
         cases.forEach((item) => {
           const match = /^YA-(\d+)$/i.exec(item.id);
@@ -3601,7 +3767,7 @@
           version: APP_VERSION,
           nextCaseNumber,
           cases,
-          suites,
+          suites: finalSuites,
           testRuns,
           testPlans,
           activeRunId: resolveEntityId(raw.activeRunId, runByKey),
@@ -3650,6 +3816,83 @@
       function getSuiteCases(suite) {
         if (!suite) return [];
         return suite.caseIds.map((caseId) => getCaseById(caseId)).filter(Boolean);
+      }
+      function getSuiteSections(suite) {
+        return suite && Array.isArray(suite.sections) ? suite.sections : [];
+      }
+      function getPrimarySuite() {
+        return state.suites.find((suite) => suite.name.trim().toLowerCase() === 'южный арсенал')
+          || state.suites.find((suite) => getSuiteSections(suite).length)
+          || state.suites[0]
+          || null;
+      }
+      function getCaseSectionInfo(caseId) {
+        const key = String(caseId || '').toLowerCase();
+        for (const suite of state.suites) {
+          for (const section of getSuiteSections(suite)) {
+            if (section.caseIds.some((entry) => entry.toLowerCase() === key)) return { suite, section };
+          }
+        }
+        return null;
+      }
+      function getPrimarySectionForCase(caseId) {
+        const primary = getPrimarySuite();
+        const info = getCaseSectionInfo(caseId);
+        if (primary && info && info.suite.id === primary.id) return info.section;
+        return null;
+      }
+      function assignCaseToPrimarySection(caseId, sectionId) {
+        const primary = getPrimarySuite();
+        if (!primary) return false;
+        const key = String(caseId || '').toLowerCase();
+        primary.sections = getSuiteSections(primary);
+        primary.sections.forEach((section) => {
+          section.caseIds = section.caseIds.filter((entry) => entry.toLowerCase() !== key);
+        });
+        if (sectionId) {
+          const target = primary.sections.find((section) => section.id === sectionId);
+          if (target && !target.caseIds.some((entry) => entry.toLowerCase() === key)) {
+            target.caseIds.push(caseId);
+            target.updatedAt = nowIso();
+          }
+        }
+        if (!primary.caseIds.some((entry) => entry.toLowerCase() === key)) {
+          primary.caseIds.push(caseId);
+        }
+        primary.updatedAt = nowIso();
+        return true;
+      }
+      function getSectionGroupsForCases(caseIds) {
+        const targetIds = Array.isArray(caseIds) ? caseIds.slice() : [];
+        const groups = [];
+        const groupBySection = new Map();
+        const primary = getPrimarySuite();
+        const suites = primary
+          ? [primary, ...state.suites.filter((suite) => suite.id !== primary.id)]
+          : state.suites;
+        suites.forEach((suite) => {
+          getSuiteSections(suite).forEach((section) => {
+            if (groupBySection.has(section.id)) return;
+            const group = { suite, section, caseIds: [] };
+            groupBySection.set(section.id, group);
+            groups.push(group);
+          });
+        });
+        const used = new Set();
+        groups.forEach((group) => {
+          const sectionKeys = new Set(group.section.caseIds.map((caseId) => caseId.toLowerCase()));
+          targetIds.forEach((caseId) => {
+            const key = caseId.toLowerCase();
+            if (used.has(key) || !sectionKeys.has(key)) return;
+            group.caseIds.push(caseId);
+            used.add(key);
+          });
+        });
+        const remaining = targetIds.filter((caseId) => !used.has(caseId.toLowerCase()));
+        return {
+          groups: groups.filter((group) => group.caseIds.length),
+          remaining
+        };
       }
       function getRunCases(run) {
         if (!run) return [];
@@ -3972,7 +4215,8 @@
         tab: 'dashboard',
         filters: {
           q: '', status: 'all', tag: 'all', priority: 'all', sort: 'id',
-          suiteQuery: '', runQuery: '', runStatus: 'all', planQuery: '', planStatus: 'all'
+          suiteQuery: '', suiteCaseQuery: '', suiteCaseStatus: 'all', suiteCasePriority: 'all', suiteCaseTag: 'all',
+          runQuery: '', runStatus: 'all', planQuery: '', planStatus: 'all'
         },
         importText: '',
         importResult: null,
@@ -4433,6 +4677,11 @@
         renderCaseList();
       }
 
+      function resetSuiteCaseFilters() {
+        ui.filters = { ...ui.filters, suiteCaseQuery: '', suiteCaseStatus: 'all', suiteCasePriority: 'all', suiteCaseTag: 'all' };
+        renderSuitesView();
+      }
+
       function emptyStateHtml({ iconName = 'file', title, text, compact = false, actions = '' }) {
         return `
           <div class="empty-state${compact ? ' empty-state--compact' : ''}">
@@ -4478,6 +4727,18 @@
           </article>`;
       }
 
+      function caseGroupHtml(section, items) {
+        if (!items.length) return '';
+        return `
+          <section class="case-group">
+            <div class="case-group-head">
+              <h2>${escapeHtml(section.name)}</h2>
+              <span class="entity-card-count">${items.length} ${caseWord(items.length)}</span>
+            </div>
+            <div class="case-list">${items.map(caseCardHtml).join('')}</div>
+          </section>`;
+      }
+
       function renderCaseList(options = {}) {
         const list = $('#casesList');
         if (!list) return;
@@ -4517,6 +4778,19 @@
           return;
         }
 
+        const primary = getPrimarySuite();
+        const sections = getSuiteSections(primary);
+        if (sections.length) {
+          const assigned = new Set();
+          const blocks = sections.map((section) => {
+            const items = filtered.filter((item) => section.caseIds.some((caseId) => caseId.toLowerCase() === item.id.toLowerCase()));
+            section.caseIds.forEach((caseId) => assigned.add(caseId.toLowerCase()));
+            return caseGroupHtml(section, items);
+          }).join('');
+          const rest = filtered.filter((item) => !assigned.has(item.id.toLowerCase()));
+          list.innerHTML = blocks + (rest.length ? caseGroupHtml({ name: 'Без секции', id: 'section_unassigned' }, rest) : '');
+          return;
+        }
         list.innerHTML = filtered.map(caseCardHtml).join('');
       }
 
@@ -4859,6 +5133,7 @@
           query,
           suite.name,
           suite.description,
+          ...getSuiteSections(suite).map((section) => section.name),
           ...getSuiteCases(suite).map((item) => `${item.id} ${item.title}`)
         );
       }
@@ -4931,6 +5206,7 @@
               <p class="entity-card-desc${description ? '' : ' is-empty'}">${escapeHtml(description || 'Без описания.')}</p>
               <div class="entity-card-meta">
                 <span class="entity-meta-item">${icon('cases', 'icon icon--sm')}${cases.length} ${caseWord(cases.length)}</span>
+                <span class="entity-meta-item">${icon('suite', 'icon icon--sm')}${getSuiteSections(suite).length} ${sectionWord(getSuiteSections(suite).length)}</span>
                 <span class="entity-meta-item">${icon('edit', 'icon icon--sm')}Обновлён ${escapeHtml(formatDateTime(suite.updatedAt))}</span>
               </div>
             </div>
@@ -4945,21 +5221,101 @@
           </article>`;
       }
 
+      function suiteCaseToolbarHtml() {
+        const tagOptions = ['<option value="all">Все теги</option>', ...collectTagSuggestions().map((tag) => `<option value="${escapeHtml(tag)}" ${ui.filters.suiteCaseTag === tag ? 'selected' : ''}>${escapeHtml(tag)}</option>`)].join('');
+        const statusOptions = ['all', ...STATUSES].map((status) => `<option value="${escapeHtml(status)}" ${ui.filters.suiteCaseStatus === status ? 'selected' : ''}>${status === 'all' ? 'Все статусы' : escapeHtml(status)}</option>`).join('');
+        const priorityOptions = ['all', ...PRIORITIES].map((priority) => `<option value="${escapeHtml(priority)}" ${ui.filters.suiteCasePriority === priority ? 'selected' : ''}>${priority === 'all' ? 'Любой' : escapeHtml(priority)}</option>`).join('');
+        return `
+          <div class="panel cases-toolbar suite-case-toolbar" role="search" aria-label="Поиск и фильтры кейсов сьюта">
+            <div class="search-field">
+              <label class="sr-only" for="suiteCaseSearch">Поиск по кейсам и секциям</label>
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input id="suiteCaseSearch" type="search" placeholder="Поиск по кейсам и секциям" autocomplete="off" value="${escapeHtml(ui.filters.suiteCaseQuery || '')}">
+            </div>
+            <label class="filter-field" for="suiteCaseStatus">
+              <span>Статус</span>
+              <select id="suiteCaseStatus">${statusOptions}</select>
+            </label>
+            <label class="filter-field" for="suiteCasePriority">
+              <span>Приоритет</span>
+              <select id="suiteCasePriority">${priorityOptions}</select>
+            </label>
+            <label class="filter-field" for="suiteCaseTag">
+              <span>Тег</span>
+              <select id="suiteCaseTag">${tagOptions}</select>
+            </label>
+          </div>`;
+      }
+
+      function suiteCaseMatchesFilters(item, section, sectionMatchesQuery) {
+        const query = ui.filters.suiteCaseQuery.trim().toLowerCase();
+        if (query && !sectionMatchesQuery) {
+          const haystack = `${item.id} ${item.title} ${item.tags.join(' ')}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        if (ui.filters.suiteCaseStatus !== 'all' && item.status !== ui.filters.suiteCaseStatus) return false;
+        if (ui.filters.suiteCasePriority !== 'all' && item.priority !== ui.filters.suiteCasePriority) return false;
+        if (ui.filters.suiteCaseTag !== 'all' && !item.tags.some((tag) => tag.toLowerCase() === String(ui.filters.suiteCaseTag).toLowerCase())) return false;
+        return true;
+      }
+
+      function suiteSectionBlockHtml(section, items, activeFilters) {
+        const body = items.length
+          ? `<div class="entity-case-list">${items.map(suiteCaseRowHtml).join('')}</div>`
+          : `<div class="note-box">${activeFilters ? 'В секции нет кейсов под текущие фильтры.' : 'В секции пока нет тест-кейсов.'}</div>`;
+        return `
+          <details class="suite-tree-section" open>
+            <summary class="suite-tree-summary">
+              <span class="suite-tree-title">${escapeHtml(section.name)}</span>
+              <span class="suite-tree-meta">${items.length} ${caseWord(items.length)}</span>
+            </summary>
+            <div class="suite-tree-body">${body}</div>
+          </details>`;
+      }
+
       function renderSuiteDetail(root, suite) {
+        const sections = getSuiteSections(suite);
         const cases = getSuiteCases(suite);
         const counts = getCountsForCases(cases);
         const description = suite.description.trim();
+        const query = ui.filters.suiteCaseQuery.trim().toLowerCase();
+        const activeFilters = Boolean(query || ui.filters.suiteCaseStatus !== 'all' || ui.filters.suiteCasePriority !== 'all' || ui.filters.suiteCaseTag !== 'all');
+        const assigned = new Set();
+        const sectionBlocks = [];
+        sections.forEach((section) => {
+          section.caseIds.forEach((caseId) => assigned.add(caseId.toLowerCase()));
+          const sectionMatchesQuery = Boolean(query && section.name.toLowerCase().includes(query));
+          const items = section.caseIds.map((caseId) => getCaseById(caseId)).filter(Boolean)
+            .filter((item) => suiteCaseMatchesFilters(item, section, sectionMatchesQuery));
+          if (!activeFilters || items.length || sectionMatchesQuery) {
+            sectionBlocks.push({ section, items });
+          }
+        });
+        const unassigned = cases.filter((item) => !assigned.has(item.id.toLowerCase()))
+          .filter((item) => suiteCaseMatchesFilters(item, null, false));
+        const filteredCount = sectionBlocks.reduce((total, block) => total + block.items.length, 0) + unassigned.length;
         const emptyBlock = emptyStateHtml({
           iconName: 'cases',
-          title: 'В тест-сьюте пока нет тест-кейсов',
-          text: state.cases.length
-            ? 'Добавьте существующие тест-кейсы, чтобы использовать тест-сьют в тест-ранах.'
-            : 'Сначала создайте тест-кейсы в библиотеке, затем добавьте их в тест-сьют.',
+          title: activeFilters ? 'Ничего не найдено' : 'В тест-сьюте пока нет тест-кейсов',
+          text: activeFilters
+            ? 'Под текущие фильтры не попал ни один кейс. Измените запрос или сбросьте фильтры.'
+            : state.cases.length
+              ? 'Добавьте существующие тест-кейсы, чтобы использовать тест-сьют в тест-ранах.'
+              : 'Сначала создайте тест-кейсы в библиотеке, затем добавьте их в тест-сьют.',
           compact: true,
-          actions: state.cases.length
-            ? `<button class="btn btn-primary" type="button" data-action="edit-suite" data-id="${escapeHtml(suite.id)}">${icon('plus')}Добавить тест-кейсы</button>`
-            : `<button class="btn btn-primary" type="button" data-action="new-case">${icon('plus')}Создать тест-кейс</button>`
+          actions: activeFilters
+            ? `<button class="btn btn-secondary" type="button" data-action="reset-suite-case-filters">Сбросить фильтры</button>`
+            : state.cases.length
+              ? `<button class="btn btn-primary" type="button" data-action="edit-suite" data-id="${escapeHtml(suite.id)}">${icon('plus')}Добавить тест-кейсы</button>`
+              : `<button class="btn btn-primary" type="button" data-action="new-case">${icon('plus')}Создать тест-кейс</button>`
         });
+        const treeHtml = sections.length
+          ? ((!activeFilters || filteredCount)
+            ? `<div class="suite-tree">${sectionBlocks.map((block) => suiteSectionBlockHtml(block.section, block.items, activeFilters)).join('')}${unassigned.length ? suiteSectionBlockHtml({ name: 'Без секции', id: 'section_unassigned' }, unassigned, activeFilters) : ''}</div>`
+            : '')
+          : (cases.length && filteredCount
+            ? `<div class="entity-case-list">${cases.filter((item) => suiteCaseMatchesFilters(item, null, false)).map(suiteCaseRowHtml).join('')}</div>`
+            : '');
         root.innerHTML = `
           <div class="detail-topline">
             <button class="btn btn-ghost back-link" type="button" data-action="back-suites">
@@ -4972,6 +5328,7 @@
               <h2 class="entity-title">${escapeHtml(suite.name)}</h2>
               <p class="entity-description${description ? '' : ' is-empty'}">${escapeHtml(description || 'Без описания.')}</p>
               <div class="entity-meta-row">
+                <span class="entity-meta-item">${icon('suite')}${sections.length} ${sectionWord(sections.length)}</span>
                 <span class="entity-meta-item">${icon('cases')}${cases.length} ${caseWord(cases.length)}</span>
                 <span class="entity-meta-item">${icon('edit')}Обновлён ${escapeHtml(formatDateTime(suite.updatedAt))}</span>
               </div>
@@ -4985,16 +5342,15 @@
               </button>
             </div>
           </section>
+          ${suiteCaseToolbarHtml()}
           <div class="entity-section-head">
             <div>
-              <h2>Тест-кейсы в тест-сьюте</h2>
-              <p>Статусы показаны по библиотеке тест-кейсов.</p>
+              <h2>${sections.length ? 'Секции и тест-кейсы' : 'Тест-кейсы в тест-сьюте'}</h2>
+              <p>${sections.length ? 'Дерево «сьют → секции → кейсы». Статусы показаны по библиотеке тест-кейсов.' : 'Статусы показаны по библиотеке тест-кейсов.'}</p>
             </div>
             ${cases.length ? statusCountsHtml(counts) : ''}
           </div>
-          ${cases.length
-            ? `<div class="entity-case-list">${cases.map(suiteCaseRowHtml).join('')}</div>`
-            : emptyBlock}`;
+          ${treeHtml || (cases.length ? emptyBlock : emptyBlock)}`;
       }
 
       function suiteCaseRowHtml(item) {
@@ -5125,6 +5481,10 @@
           suite.name = name;
           suite.description = description;
           suite.caseIds = caseIds;
+          const allowedCases = new Set(caseIds.map((caseId) => caseId.toLowerCase()));
+          getSuiteSections(suite).forEach((section) => {
+            section.caseIds = section.caseIds.filter((caseId) => allowedCases.has(caseId.toLowerCase()));
+          });
           suite.updatedAt = timestamp;
         } else {
           suite = {
@@ -5132,6 +5492,7 @@
             name,
             description,
             caseIds,
+            sections: [],
             createdAt: timestamp,
             updatedAt: timestamp
           };
@@ -5525,6 +5886,7 @@
         if (ui.runBackPlanId && !getPlanById(ui.runBackPlanId)) ui.runBackPlanId = null;
         const counts = getRunCounts(run);
         const cases = getRunCases(run);
+        const sectionGroups = getSectionGroupsForCases(run.caseIds);
         const description = run.description.trim();
         const active = state.activeRunId === run.id;
         const back = ui.runBackPlanId
@@ -5597,7 +5959,21 @@
             <span class="entity-card-count">${cases.length} ${caseWord(cases.length)}</span>
           </div>
           ${cases.length
-            ? `<div class="entity-case-list">${run.caseIds.map((caseId) => runCaseRowHtml(run, caseId)).join('')}</div>`
+            ? (sectionGroups.groups.length
+              ? `${sectionGroups.groups.map((group) => `
+                  <section class="case-group run-case-group">
+                    <div class="case-group-head">
+                      <h3>${escapeHtml(group.section.name)}</h3>
+                      <span class="entity-card-count">${group.caseIds.length} ${caseWord(group.caseIds.length)}</span>
+                    </div>
+                    <div class="entity-case-list">${group.caseIds.map((caseId) => runCaseRowHtml(run, caseId)).join('')}</div>
+                  </section>`).join('')}${sectionGroups.remaining.length
+                    ? `<section class="case-group run-case-group">
+                        <div class="case-group-head"><h3>Без секции</h3><span class="entity-card-count">${sectionGroups.remaining.length} ${caseWord(sectionGroups.remaining.length)}</span></div>
+                        <div class="entity-case-list">${sectionGroups.remaining.map((caseId) => runCaseRowHtml(run, caseId)).join('')}</div>
+                      </section>`
+                    : ''}`
+              : `<div class="entity-case-list">${run.caseIds.map((caseId) => runCaseRowHtml(run, caseId)).join('')}</div>`)
             : emptyBlock}`;
       }
 
@@ -5632,7 +6008,7 @@
                 <input type="checkbox" data-run-suite="${escapeHtml(suite.id)}" ${selectedSuiteIds.has(suite.id) ? 'checked' : ''}>
                 <span>
                   <strong>${escapeHtml(suite.name)}</strong>
-                  <span class="check-row-sub">${suite.caseIds.length} ${caseWord(suite.caseIds.length)}</span>
+                  <span class="check-row-sub">${getSuiteSections(suite).length} ${sectionWord(getSuiteSections(suite).length)} · ${suite.caseIds.length} ${caseWord(suite.caseIds.length)}</span>
                 </span>
               </label>`).join('')
           : '<div class="note-box">Тест-сьютов пока нет. Тест-ран можно создать пустым и добавить тест-кейсы позже через «Состав».</div>';
@@ -6611,6 +6987,12 @@
         const isEdit = editor.mode === 'edit';
         const priorityOptions = PRIORITIES.map((priority) => `<option value="${priority}" ${data.priority === priority ? 'selected' : ''}>${priority}</option>`).join('');
         const tagOptions = collectTagSuggestions().map((tag) => `<option value="${escapeHtml(tag)}"></option>`).join('');
+        const primarySuite = getPrimarySuite();
+        const primarySections = getSuiteSections(primarySuite);
+        const sectionOptions = [
+          '<option value="">Без секции</option>',
+          ...primarySections.map((section) => `<option value="${escapeHtml(section.id)}" ${data.sectionId === section.id ? 'selected' : ''}>${escapeHtml(section.name)}</option>`)
+        ].join('');
         return `
           <form id="caseForm" novalidate>
             <div class="modal-head">
@@ -6644,7 +7026,12 @@
                 <span class="field-label">Теги / модуль</span>
                 <input id="editTags" type="text" data-editor-field="tagsText" value="${escapeHtml(data.tagsText)}" autocomplete="off" list="tagSuggestions" placeholder="авторизация, корзина, api">
                 <datalist id="tagSuggestions">${tagOptions}</datalist>
-                <span class="field-hint">Через запятую. Модуль или зона проверки — это просто тег; отдельных папок и секций нет.</span>
+                <span class="field-hint">Через запятую. Теги помогают фильтровать кейсы; принадлежность к разделу задаётся ниже.</span>
+              </label>
+              <label class="field" for="editSection">
+                <span class="field-label">Секция сьюта «Южный арсенал»</span>
+                <select id="editSection" data-editor-field="sectionId">${sectionOptions}</select>
+                <span class="field-hint">Кейс будет показан в выбранной секции дерева сьюта. Если секций ещё нет, кейс попадёт в раздел «Без секции».</span>
               </label>
               <label class="field" for="editPreconditions">
                 <span class="field-label">Preconditions · предусловия</span>
@@ -6689,12 +7076,15 @@
           return;
         }
         const generated = existing ? null : generateCaseId();
+        const primarySections = getSuiteSections(getPrimarySuite());
+        const defaultSectionId = primarySections.length ? primarySections[0].id : '';
         const data = existing
           ? {
               id: existing.id,
               title: existing.title,
               priority: existing.priority,
               tagsText: existing.tags.join(', '),
+              sectionId: (getPrimarySectionForCase(existing.id) || {}).id || '',
               preconditions: existing.preconditions,
               expected: existing.expected,
               steps: existing.steps.map((step) => ({ id: step.id, action: step.action, expected: step.expected }))
@@ -6704,6 +7094,7 @@
               title: '',
               priority: 'Medium',
               tagsText: '',
+              sectionId: defaultSectionId,
               preconditions: '',
               expected: '',
               steps: [{ id: uid('st'), action: '', expected: '' }]
@@ -6848,6 +7239,15 @@
             seen.add(key);
             return true;
           });
+          getSuiteSections(suite).forEach((section) => {
+            const sectionSeen = new Set();
+            section.caseIds = section.caseIds.map((caseId) => (caseId.toLowerCase() === oldKey ? newId : caseId)).filter((caseId) => {
+              const key = caseId.toLowerCase();
+              if (sectionSeen.has(key)) return false;
+              sectionSeen.add(key);
+              return true;
+            });
+          });
         });
         state.testRuns.forEach((run) => {
           const seen = new Set();
@@ -6890,6 +7290,9 @@
         const key = String(caseId || '').toLowerCase();
         state.suites.forEach((suite) => {
           suite.caseIds = suite.caseIds.filter((entry) => entry.toLowerCase() !== key);
+          getSuiteSections(suite).forEach((section) => {
+            section.caseIds = section.caseIds.filter((entry) => entry.toLowerCase() !== key);
+          });
         });
         state.testRuns.forEach((run) => {
           run.caseIds = run.caseIds.filter((entry) => entry.toLowerCase() !== key);
@@ -6958,6 +7361,7 @@
         }
 
         const priority = normalizePriority(data.priority);
+        const sectionId = String(data.sectionId || '').trim();
         const timestamp = nowIso();
 
         if (caseEditor.mode === 'new') {
@@ -6978,6 +7382,7 @@
             updatedAt: timestamp
           };
           state.cases.push(created);
+          assignCaseToPrimarySection(created.id, sectionId);
           state.nextCaseNumber = Math.max(
             Number(state.nextCaseNumber) || 1,
             (caseEditor.pendingNumber || 0) + 1
@@ -7006,6 +7411,7 @@
           if (oldCase.failedStepId && !validStepIds.has(oldCase.failedStepId)) oldCase.failedStepId = null;
           renameCaseReferences(previousId, id);
           pruneRunResultForCase(oldCase);
+          assignCaseToPrimarySection(oldCase.id, sectionId);
           saveNow();
           closeModalById('case-editor');
           renderActiveView();
@@ -7401,7 +7807,7 @@
       function buildAllCasesExport() {
         return {
           app: 'yuzhny-arsenal-qa',
-          format: 'cases-full-v2',
+          format: 'cases-full-v3',
           version: APP_VERSION,
           exported_at: new Date().toISOString(),
           nextCaseNumber: state.nextCaseNumber,
@@ -7642,7 +8048,14 @@
           };
         }
 
-        const byId = new Map(state.cases.map((item) => [item.id.toLowerCase(), item]));
+        const byId = new Map();
+        state.cases.forEach((item) => {
+          byId.set(item.id.toLowerCase(), item);
+          (item.legacyIds || []).forEach((alias) => {
+            const key = alias.toLowerCase();
+            if (!byId.has(key)) byId.set(key, item);
+          });
+        });
         const skipped = parsed.skipped.slice();
         const importedMap = new Map();
         const timestamp = nowIso();
@@ -7986,6 +8399,7 @@
         }
         if (item.preconditions) out.q = item.preconditions;
         if (item.expected) out.e = item.expected;
+        if (item.legacyIds && item.legacyIds.length) out.l = item.legacyIds;
         if (item.status && item.status !== 'Untested') out.s = STATUSES.indexOf(item.status);
         if (item.comment) out.m = item.comment;
         if (item.failedStepId) out.f = item.failedStepId;
@@ -7998,7 +8412,15 @@
       }
 
       function packProgressSuite(item) {
-        return [item.id, item.name, item.description || '', item.caseIds || [], item.createdAt || null, item.updatedAt || null];
+        const sections = getSuiteSections(item).map((section) => [
+          section.id,
+          section.name,
+          section.description || '',
+          section.caseIds || [],
+          section.createdAt || null,
+          section.updatedAt || null
+        ]);
+        return [item.id, item.name, item.description || '', item.caseIds || [], item.createdAt || null, item.updatedAt || null, sections];
       }
 
       function packProgressRunResult(item) {
@@ -8065,6 +8487,7 @@
           comment: raw.m || '',
           failedStepId: raw.f || null,
           stepResults: unpackProgressStepResults(raw.u),
+          legacyIds: Array.isArray(raw.l) ? raw.l : [],
           source: raw.o ? (dictionaries.sources[raw.o] || null) : null,
           createdAt: raw.c,
           updatedAt: raw.d
@@ -8073,11 +8496,25 @@
 
       function unpackProgressSuite(item) {
         const raw = Array.isArray(item) ? item : [];
+        const sections = Array.isArray(raw[6])
+          ? raw[6].map((sectionRaw) => {
+              const section = Array.isArray(sectionRaw) ? sectionRaw : [];
+              return {
+                id: section[0],
+                name: section[1],
+                description: section[2] || '',
+                caseIds: section[3] || [],
+                createdAt: section[4],
+                updatedAt: section[5]
+              };
+            })
+          : [];
         return {
           id: raw[0],
           name: raw[1],
           description: raw[2] || '',
           caseIds: raw[3] || [],
+          sections,
           createdAt: raw[4],
           updatedAt: raw[5]
         };
@@ -8584,6 +9021,9 @@
           case 'reset-filters':
             resetFilters();
             break;
+          case 'reset-suite-case-filters':
+            resetSuiteCaseFilters();
+            break;
           case 'reset-run':
             requestResetRun();
             break;
@@ -8706,6 +9146,16 @@
           renderSuitesView();
           return;
         }
+        if (target.id === 'suiteCaseSearch') {
+          ui.filters.suiteCaseQuery = target.value;
+          renderSuitesView();
+          const nextSearch = $('#suiteCaseSearch');
+          if (nextSearch) {
+            nextSearch.focus({ preventScroll: true });
+            nextSearch.setSelectionRange(nextSearch.value.length, nextSearch.value.length);
+          }
+          return;
+        }
         if (target.id === 'runSearch') {
           ui.filters.runQuery = target.value;
           renderRunsView();
@@ -8772,6 +9222,21 @@
         if (target.id === 'filterStatus') {
           ui.filters.status = target.value;
           renderCaseList();
+          return;
+        }
+        if (target.id === 'suiteCaseStatus') {
+          ui.filters.suiteCaseStatus = target.value;
+          renderSuitesView();
+          return;
+        }
+        if (target.id === 'suiteCasePriority') {
+          ui.filters.suiteCasePriority = target.value;
+          renderSuitesView();
+          return;
+        }
+        if (target.id === 'suiteCaseTag') {
+          ui.filters.suiteCaseTag = target.value;
+          renderSuitesView();
           return;
         }
         if (target.id === 'pickerStatus' && pickerState) {
